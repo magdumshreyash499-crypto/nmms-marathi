@@ -1,0 +1,2657 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NMMS मराठी अभ्यास केंद्र — ऑनलाइन सराव व Mock Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <style>
+    :root {
+      --green: #174b38;
+      --green-dark: #113829;
+      --green-mid: #24724f;
+      --mint: #e8f4ed;
+      --ink: #17231d;
+      --muted: #5b6d63;
+      --line: #dce6df;
+      --bg: #f5f8f6;
+      --white: #ffffff;
+      --red: #b42318;
+      --amber: #b54708;
+      --purple: #6941c6;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+
+    .wrap { max-width: 1120px; margin: auto; padding: 0 16px; }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(120deg, #123c2b, #24724f);
+      color: #fff;
+      padding: 20px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: clamp(22px, 4vw, 32px); font-weight: 800; }
+    .sub { opacity: 0.92; font-size: 0.94rem; margin-top: 4px; }
+    .user-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-light {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    button, select, input, textarea { font: inherit; }
+
+    nav button, .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 14px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    nav button { background: #e6eee9; color: var(--green); }
+    nav button.active { background: var(--green); color: #fff; }
+    .btn:hover:not(:disabled) { background: var(--green-dark); }
+    .btn.secondary { background: #e8efea; color: var(--green); }
+    .btn.secondary:hover:not(:disabled) { background: #d7e5dc; }
+    .btn.light-btn { background: #fff; color: var(--green); }
+    .btn.danger-btn { background: var(--red); color: #fff; }
+    .btn.danger-btn:hover:not(:disabled) { background: #912018; }
+    .btn.small-btn { padding: 7px 12px; font-size: 0.88rem; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Panels & Grids */
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 14px 0;
+      box-shadow: 0 3px 14px rgba(22, 60, 37, 0.05);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+
+    .tile {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdfb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    h1, h2, h3, h4 { margin: 0 0 10px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.88rem; }
+    .stat { font-size: 28px; font-weight: 800; color: var(--green); }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hide { display: none !important; }
+    .pill {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--green);
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .pill.warn { background: #fef0c7; color: var(--amber); }
+    .pill.danger { background: #fee4e2; color: var(--red); }
+
+    /* Forms */
+    label { display: block; margin: 10px 0 5px; font-weight: 650; font-size: 0.93rem; }
+    select, input[type="text"], input[type="date"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #24724f40;
+      border-color: var(--green-mid);
+    }
+
+    /* Countdown */
+    .countdown-panel { background: linear-gradient(135deg, #f3faf6, #ffffff); border-color: #bfe0cd; }
+    .countdown-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cd-box {
+      background: var(--green);
+      color: #fff;
+      min-width: 68px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .cd-box span { display: block; font-size: 22px; font-weight: 800; }
+    .cd-box small { font-size: 0.78rem; opacity: 0.9; }
+
+    /* Options & Exam Workspace */
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 9px 0;
+      padding: 13px 15px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .option:hover:not(:disabled) { border-color: var(--green-mid); background: #f8fcfa; }
+    .option.selected { border: 2px solid #26734f; background: var(--mint); font-weight: 700; }
+    .option.correct { border: 2px solid #18834b; background: #e7f7ed; }
+    .option.wrong { border: 2px solid #c33; background: #fff0ef; }
+
+    .progress { height: 8px; background: #e6eee9; border-radius: 9px; overflow: hidden; }
+    .progress span { display: block; height: 100%; background: #238653; transition: width 0.2s ease; }
+
+    .exam-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+    }
+    .timer-badge {
+      background: #174b38;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-badge.low-time { background: var(--red); animation: pulse 1s infinite; }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 14px;
+      align-items: start;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-height: 410px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    .pal-btn {
+      padding: 7px 0;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pal-btn.current { outline: 2px solid var(--ink); }
+    .pal-btn.ans { background: #18834b; color: #fff; border-color: #18834b; }
+    .pal-btn.rev { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+    .dot.ans { background: #18834b; }
+    .dot.rev { background: var(--purple); }
+    .dot.unans { background: #cfd8d3; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { background: #f2f7f4; color: var(--green); }
+
+    /* Certificate */
+    .cert-frame {
+      background: #fffdf7;
+      padding: 18px;
+      border: 8px double var(--green);
+      border-radius: 12px;
+      max-width: 820px;
+      margin: auto;
+      text-align: center;
+    }
+    .cert-border { border: 2px solid #c9a227; padding: 26px 20px; border-radius: 8px; }
+    .cert-badge {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--green);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .cert-title { color: var(--green); font-size: 2rem; margin: 12px 0 4px; }
+    .cert-subtitle { color: var(--muted); margin: 0 0 18px; }
+    .cert-student-name {
+      font-size: 1.75rem;
+      color: #113829;
+      border-bottom: 2px solid #c9a227;
+      display: inline-block;
+      padding: 0 24px 4px;
+      margin: 8px 0;
+    }
+    .cert-score-box {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+      background: #f4faf6;
+      padding: 12px;
+      border-radius: 10px;
+    }
+    .cert-score-box span { display: block; font-size: 0.82rem; color: var(--muted); }
+    .cert-score-box strong { font-size: 1.15rem; color: var(--green); }
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      font-size: 0.88rem;
+    }
+    .cert-disclaimer {
+      margin-top: 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--red);
+      background: #fff0ef;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* Alerts & Modals */
+    .warning { background: #fff8e8; border: 1px solid #f0dfb4; padding: 13px; border-radius: 12px; }
+    .danger-box { background: #fff0ef; border: 1px solid #fecdca; color: #7a271a; padding: 14px; border-radius: 12px; }
+    .info-box { background: #f2f8f5; border: 1px solid #cbe2d5; padding: 13px; border-radius: 12px; }
+    .insight-panel { background: #f6fbf8; border-color: #b7dec8; }
+    #feedback { padding: 13px; border-radius: 12px; background: #f0f5f1; margin-top: 12px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 30, 22, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #17231d;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      z-index: 120;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      max-width: 90vw;
+    }
+
+    .admin-q-list { max-height: 420px; overflow-y: auto; }
+    footer { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 0.85rem; }
+
+    @keyframes pulse { 50% { opacity: 0.7; } }
+
+    @media (max-width: 860px) {
+      .exam-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .panel { padding: 14px; }
+      nav button { flex: 1 1 45%; font-size: 0.9rem; padding: 9px 10px; }
+      .cert-title { font-size: 1.45rem; }
+      .cert-student-name { font-size: 1.35rem; }
+    }
+    @media print {
+      header, nav, footer, .no-print { display: none !important; }
+      .cert-frame { border: 6px double #174b38; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <div class="brand">🎓 NMMS मराठी अभ्यास केंद्र</div>
+        <div class="sub">थेट सराव • MAT + SAT प्रश्नसंच • Mock Test • प्रगती अहवाल व प्रमाणपत्र</div>
+      </div>
+      <div class="user-bar">
+        <span class="pill-light" id="headerStorageBadge">💾 लोकल ब्राउझर स्टोरेज सक्रिय</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastBox" class="toast hide" role="alert"></div>
+
+  <main class="wrap">
+    <!-- Main Navigation -->
+    <nav id="mainNav" aria-label="मुख्य नेव्हिगेशन">
+      <button class="active" data-page="home">🏠 मुख्यपृष्ठ</button>
+      <button data-page="mat">🧠 MAT सराव</button>
+      <button data-page="sat">📚 SAT सराव</button>
+      <button data-page="daily">⚡ दैनिक सराव</button>
+      <button data-page="mock">⏱️ Mock Test</button>
+      <button data-page="dashboard">📊 प्रगती अहवाल</button>
+      <button data-page="certificates">🏅 प्रमाणपत्र</button>
+      <button data-page="manage">🛠️ प्रश्न व्यवस्थापन</button>
+    </nav>
+
+    <!-- ==================== PAGE: HOME ==================== -->
+    <section id="home" class="page">
+      <!-- Countdown Banner -->
+      <div class="panel countdown-panel">
+        <div class="row">
+          <div>
+            <span class="pill warn">वापरकर्त्याने सेट केलेला लक्ष्य दिनांक (अधिकृतरीत्या पडताळलेला नाही)</span>
+            <h2 style="margin-top:8px">📅 NMMS परीक्षा उलटी गिनती: <span id="targetDateDisplay">13 डिसेंबर 2026</span></h2>
+            <p class="muted small">टीप: हा दिनांक केवळ अभ्यासाच्या नियोजनासाठी आहे; अधिकृत तारखेसाठी महाराष्ट्र राज्य परीक्षा परिषदेची (MSCE) अधिसूचना तपासा.</p>
+          </div>
+          <div class="countdown-grid" aria-label="परीक्षा उलटी गिनती">
+            <div class="cd-box"><span id="cdDays">00</span><small>दिवस</small></div>
+            <div class="cd-box"><span id="cdHours">00</span><small>तास</small></div>
+            <div class="cd-box"><span id="cdMins">00</span><small>मिनिटे</small></div>
+            <div class="cd-box"><span id="cdSecs">00</span><small>सेकंद</small></div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <label for="homeTargetDateInput" style="margin:0" class="small">दिनांक बदला:</label>
+            <input type="date" id="homeTargetDateInput" value="2026-12-13" style="width:auto;padding:6px 10px" />
+            <button class="btn small-btn secondary" id="updateHomeDateBtn">दिनांक जतन करा</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Welcome & Real Counts -->
+      <div class="panel">
+        <h2>NMMS मराठी अभ्यास केंद्रात स्वागत आहे!</h2>
+        <p>महाराष्ट्र राज्य NMMS (राष्ट्रीय आर्थिक दुर्बल घटक विद्यार्थ्यांसाठी शिष्यवृत्ती योजना) परीक्षेच्या तयारीसाठी मराठी माध्यमातील सराव व्यासपीठ. कोणताही लॉगिन किंवा पासवर्ड न वापरता थेट सराव सुरू करा.</p>
+        <div class="grid">
+          <div class="tile">
+            <div class="stat" id="homeMatCount">0</div>
+            <b>MAT पडताळलेले प्रश्न</b>
+            <div class="muted small">१० मुख्य घटकांवर आधारित</div>
+          </div>
+          <div class="tile">
+            <div class="stat" id="homeSatCount">0</div>
+            <b>SAT पडताळलेले प्रश्न</b>
+            <div class="muted small">गणित, विज्ञान, इतिहास, भूगोल, नागरिकशास्त्र</div>
+          </div>
+          <div class="tile">
+            <div class="stat" id="homeTestsDone">0</div>
+            <b>पूर्ण केलेल्या Mock टेस्ट</b>
+            <div class="muted small">या ब्राउझरमध्ये जतन</div>
+          </div>
+          <div class="tile">
+            <div class="stat" id="homeBestScore">0%</div>
+            <b>सर्वोत्तम अचूकता</b>
+            <div class="muted small">मागील चाचण्यांमधून</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Action Cards -->
+      <div class="panel">
+        <h3>अभ्यास विभाग व साधने</h3>
+        <div class="grid">
+          <div class="tile">
+            <div>
+              <h3>🧠 MAT Practice</h3>
+              <p class="muted small">संख्या मालिका, अक्षर मालिका, समानता, वर्गीकरण, सांकेतिक भाषा, दिशा ज्ञान, नातेसंबंध, आकृती व तर्कशक्ती, क्रमवारी, तार्किक विचार.</p>
+            </div>
+            <button class="btn" onclick="navigateTo('mat')">MAT सराव सुरू करा</button>
+          </div>
+          <div class="tile">
+            <div>
+              <h3>📚 SAT Practice</h3>
+              <p class="muted small">इयत्ता ७ वी व ८ वी अभ्यासक्रमावरील गणित, विज्ञान, इतिहास, भूगोल आणि नागरिकशास्त्र विषयांचे सराव प्रश्न.</p>
+            </div>
+            <button class="btn" onclick="navigateTo('sat')">SAT सराव सुरू करा</button>
+          </div>
+          <div class="tile">
+            <div>
+              <h3>⚡ Daily Practice</h3>
+              <p class="muted small">दररोजचा जलद सराव संच (आजच्या तारखेनुसार निवडलेले प्रश्न) व सराव प्रगती.</p>
+            </div>
+            <button class="btn" onclick="navigateTo('daily')">आजचा सराव सुरू करा</button>
+          </div>
+          <div class="tile">
+            <div>
+              <h3>⏱️ Full Mock Test</h3>
+              <p class="muted small">NMMS परीक्षा पद्धतीनुसार MAT (९० गुण) + SAT (९० गुण) = १८० गुण व १८० मिनिटे सराव परीक्षा.</p>
+            </div>
+            <button class="btn" onclick="navigateTo('mock')">Mock Test कडे जा</button>
+          </div>
+          <div class="tile">
+            <div>
+              <h3>📊 Previous Results & Progress</h3>
+              <p class="muted small">मागील चाचण्यांचे गुण, विषयनिहाय कामगिरी, कमकुवत घटक आणि सुधारणा सल्ला.</p>
+            </div>
+            <button class="btn secondary" onclick="navigateTo('dashboard')">प्रगती अहवाल पहा</button>
+          </div>
+          <div class="tile">
+            <div>
+              <h3>🏅 Achievement Certificate</h3>
+              <p class="muted small">सराव चाचणी पूर्ण केल्यानंतर तुमचे नाव टाकून प्रिंट किंवा PDF स्वरूपात प्रमाणपत्र तयार करा.</p>
+            </div>
+            <button class="btn secondary" onclick="navigateTo('certificates')">प्रमाणपत्र तयार करा</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Important Instructions & LocalStorage Note -->
+      <div class="panel">
+        <h3>📌 महत्त्वाच्या सूचना व डेटा जतन माहिती</h3>
+        <div class="info-box small" style="margin-bottom:10px">
+          <b>LocalStorage डेटा सूचना:</b> तुमचा सराव, गुण, इतिहास आणि निवडलेल्या सेटिंग्ज तुमच्या सध्याच्या <b>ब्राउझर आणि डिव्हाइसमधील LocalStorage</b> मध्ये सुरक्षित राहतात. हा डेटा इतर मोबाईल किंवा कॉम्प्युटरवर आपोआप सिंक (Sync) होत नाही. ब्राउझरचा डेटा क्लिअर केल्यास ही माहिती पुसली जाऊ शकते.
+        </div>
+        <div class="warning small">
+          <b>परीक्षा सूचना:</b> हे संकेतस्थळ विद्यार्थ्यांच्या सरावासाठी तयार केलेले शैक्षणिक साधन आहे. हे अधिकृत शासकीय NMMS संकेतस्थळ नाही. अधिकृत परीक्षा तारीख, पात्रता व अटींसाठी महाराष्ट्र राज्य परीक्षा परिषदेची (MSCE Pune) अधिकृत अधिसूचना पहावी.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: MAT PRACTICE ==================== -->
+    <section id="mat" class="page hide">
+      <div class="panel">
+        <div class="row">
+          <div>
+            <h2>🧠 MAT सराव (बौद्धिक क्षमता चाचणी)</h2>
+            <p class="muted small">घटक आणि काठिण्य पातळी निवडून सराव करा. प्रत्येक प्रश्नानंतर अचूक उत्तर आणि मराठीत स्पष्टीकरण दिसेल.</p>
+          </div>
+          <span class="pill" id="matBankPill">उपलब्ध MAT प्रश्न: 0</span>
+        </div>
+
+        <div class="grid-3" style="margin-top:10px">
+          <div>
+            <label for="matTopicSelect">घटक (Topic) निवडा</label>
+            <select id="matTopicSelect"></select>
+          </div>
+          <div>
+            <label for="matDiffSelect">काठिण्य पातळी</label>
+            <select id="matDiffSelect">
+              <option value="ALL">सर्व पातळ्या</option>
+              <option value="सोपे">सोपे</option>
+              <option value="मध्यम">मध्यम</option>
+              <option value="कठीण">कठीण</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn" id="startMatPracticeBtn" style="width:100%">MAT सराव सुरू करा</button>
+          </div>
+        </div>
+      </div>
+      <div id="matPracticeArea" class="panel hide"></div>
+    </section>
+
+    <!-- ==================== PAGE: SAT PRACTICE ==================== -->
+    <section id="sat" class="page hide">
+      <div class="panel">
+        <div class="row">
+          <div>
+            <h2>📚 SAT सराव (शालेय क्षमता चाचणी)</h2>
+            <p class="muted small">विषय, घटक आणि काठिण्य पातळी निवडून इयत्ता ७ वी व ८ वी स्तरावरील प्रश्नांचा सराव करा.</p>
+          </div>
+          <span class="pill" id="satBankPill">उपलब्ध SAT प्रश्न: 0</span>
+        </div>
+
+        <div class="grid-3" style="margin-top:10px">
+          <div>
+            <label for="satSubjectSelect">विषय निवडा</label>
+            <select id="satSubjectSelect">
+              <option value="ALL">सर्व विषय</option>
+              <option value="गणित">गणित</option>
+              <option value="विज्ञान">विज्ञान</option>
+              <option value="इतिहास">इतिहास</option>
+              <option value="भूगोल">भूगोल</option>
+              <option value="नागरिकशास्त्र">नागरिकशास्त्र</option>
+            </select>
+          </div>
+          <div>
+            <label for="satTopicSelect">घटक (Topic)</label>
+            <select id="satTopicSelect">
+              <option value="ALL">सर्व घटक</option>
+            </select>
+          </div>
+          <div>
+            <label for="satDiffSelect">काठिण्य पातळी</label>
+            <select id="satDiffSelect">
+              <option value="ALL">सर्व पातळ्या</option>
+              <option value="सोपे">सोपे</option>
+              <option value="मध्यम">मध्यम</option>
+              <option value="कठीण">कठीण</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" id="startSatPracticeBtn" style="margin-top:14px">SAT सराव सुरू करा</button>
+      </div>
+      <div id="satPracticeArea" class="panel hide"></div>
+    </section>
+
+    <!-- ==================== PAGE: DAILY PRACTICE ==================== -->
+    <section id="daily" class="page hide">
+      <div class="panel">
+        <div class="row">
+          <div>
+            <h2>⚡ दैनिक सराव (Daily Practice)</h2>
+            <p class="muted small">आजचा दिनांक: <strong id="dailyDateLabel"></strong> • दररोजच्या नियमित सरावासाठी MAT व SAT मधील निवडक प्रश्नांचा संच.</p>
+          </div>
+          <span class="pill" id="dailyStreakPill">आजचा सराव स्थिती: प्रतीक्षेत</span>
+        </div>
+        <button class="btn" id="startDailyBtn" style="margin-top:10px">आजचा दैनिक सराव सुरू करा</button>
+      </div>
+      <div id="dailyPracticeArea" class="panel hide"></div>
+    </section>
+
+    <!-- ==================== PAGE: MOCK TEST ==================== -->
+    <section id="mock" class="page hide">
+      <div class="panel" id="mockSetup">
+        <h2>⏱️ NMMS ऑनलाइन Mock Test प्रणाली</h2>
+        <div class="info-box small">
+          <b>NMMS अधिकृत परीक्षा आराखडा:</b>
+          <ul>
+            <li><b>पूर्ण Mock Test:</b> MAT (९० प्रश्न, ९० गुण) + SAT (९० प्रश्न, ९० गुण) = <b>एकूण १८० प्रश्न, १८० गुण, १८० मिनिटे</b>.</li>
+            <li>प्रत्येक बरोबर उत्तराला <b>१ गुण</b>. चुकीच्या उत्तरासाठी <b>नकारात्मक गुण (Negative Marking) नाहीत</b>.</li>
+            <li>एकाच चाचणीत कोणताही प्रश्न पुन्हा विचारला जात नाही.</li>
+          </ul>
+        </div>
+
+        <!-- Question Bank Availability Notice -->
+        <div id="mockBankStatusBox" style="margin-top:14px"></div>
+
+        <div class="grid-2" style="margin-top:14px">
+          <div>
+            <label for="mockModeSelect">चाचणीचा प्रकार निवडा</label>
+            <select id="mockModeSelect">
+              <option value="FULL_180">पूर्ण NMMS Mock Test (MAT 90 + SAT 90 = 180 गुण • 180 मिनिटे)</option>
+              <option value="AVAILABLE_FULL">उपलब्ध पूर्ण संच Mock Test (सर्व उपलब्ध MAT + SAT प्रश्न • पुनरावृत्तीशिवाय)</option>
+              <option value="AVAILABLE_MAT">फक्त MAT सराव चाचणी (सर्व उपलब्ध MAT प्रश्न)</option>
+              <option value="AVAILABLE_SAT">फक्त SAT सराव चाचणी (सर्व उपलब्ध SAT प्रश्न)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mockStudentNameInput">विद्यार्थ्याचे नाव (ऐच्छिक — निकालावर व प्रमाणपत्रावर दिसेल)</label>
+            <input type="text" id="mockStudentNameInput" placeholder="उदा. आरव संदीप पाटील" />
+          </div>
+        </div>
+
+        <button class="btn" id="startMockBtn" style="margin-top:16px">🚀 Mock Test सुरू करा</button>
+      </div>
+
+      <!-- Active Exam Workspace -->
+      <div id="mockWorkspace" class="hide">
+        <div class="exam-topbar panel">
+          <div>
+            <strong id="examTitleDisplay">NMMS Mock Test</strong>
+            <div class="muted small" id="examMetaDisplay">प्रश्न 1 / 1</div>
+          </div>
+          <div class="timer-badge" id="examTimer">180:00</div>
+          <button class="btn danger-btn" id="openSubmitModalBtn">परीक्षा सबमिट करा</button>
+        </div>
+
+        <div class="exam-layout">
+          <div class="panel exam-question-card" id="mockQuestionCard"></div>
+
+          <aside class="panel exam-palette-card">
+            <div class="row" style="margin-bottom:8px">
+              <h4 style="margin:0">प्रश्न पॅलेट</h4>
+              <select id="paletteSectionFilter" style="width:auto;padding:4px 8px;font-size:0.85rem">
+                <option value="ALL">सर्व विभाग</option>
+                <option value="MAT">फक्त MAT</option>
+                <option value="SAT">फक्त SAT</option>
+              </select>
+            </div>
+            <div class="legend small">
+              <span><i class="dot ans"></i> उत्तर दिले (<b id="countAns">0</b>)</span>
+              <span><i class="dot rev"></i> रिव्ह्यू (<b id="countRev">0</b>)</span>
+              <span><i class="dot unans"></i> बाकी (<b id="countUnans">0</b>)</span>
+            </div>
+            <div id="questionPalette" class="palette-grid"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Detailed Result Area -->
+      <div id="mockResultArea" class="hide"></div>
+    </section>
+
+    <!-- ==================== PAGE: DASHBOARD / PROGRESS REPORT ==================== -->
+    <section id="dashboard" class="page hide">
+      <div class="panel">
+        <div class="row">
+          <div>
+            <h2>📊 प्रगती अहवाल व मागील निकाल (Progress Report)</h2>
+            <p class="muted small">हा सर्व डेटा तुमच्या ब्राउझरच्या LocalStorage मध्ये जतन केलेला आहे.</p>
+          </div>
+          <div class="row">
+            <button class="btn" id="downloadReportPdfBtn">📥 अहवाल PDF डाउनलोड करा</button>
+            <button class="btn danger-btn" id="resetProgressBtn">🗑️ सर्व प्रगती रीसेट करा</button>
+          </div>
+        </div>
+
+        <div id="pdfReportContainer">
+          <div class="grid" style="margin-top:14px">
+            <div class="tile"><div class="stat" id="repTotalTests">0</div><b>पूर्ण केलेल्या चाचण्या</b></div>
+            <div class="tile"><div class="stat" id="repAvgMarks">0%</div><b>सरासरी गुण (%)</b></div>
+            <div class="tile"><div class="stat" id="repBestMarks">0%</div><b>सर्वोत्तम निकाल</b></div>
+            <div class="tile"><div class="stat" id="repMatTrend">-</div><b>MAT सुधारणा</b></div>
+            <div class="tile"><div class="stat" id="repSatTrend">-</div><b>SAT सुधारणा</b></div>
+            <div class="tile"><div class="stat" id="repPracticeSolved">0</div><b>सराव सोडवलेले प्रश्न</b></div>
+          </div>
+
+          <div class="panel insight-panel" style="margin-top:16px">
+            <h3>💡 कमकुवत घटक व सुधारणा सल्ला</h3>
+            <div id="personalTipsContent" class="small">सविस्तर विश्लेषणासाठी किमान एक Mock Test पूर्ण करा.</div>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px">
+            <div class="tile">
+              <h4>विषयनिहाय सरासरी कामगिरी (%)</h4>
+              <canvas id="subjectBarChart" height="220"></canvas>
+            </div>
+            <div class="tile">
+              <h4>मागील चाचण्यांमधील प्रगती आलेख (%)</h4>
+              <canvas id="progressLineChart" height="220"></canvas>
+            </div>
+          </div>
+
+          <h3 style="margin-top:20px">मागील चाचण्यांचा इतिहास (Previous Test History)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>दिनांक</th>
+                  <th>चाचणी प्रकार</th>
+                  <th>MAT गुण</th>
+                  <th>SAT गुण</th>
+                  <th>एकूण गुण</th>
+                  <th>अचूकता</th>
+                  <th>लागलेला वेळ</th>
+                  <th>प्रमाणपत्र</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr><td colspan="8" class="muted">अद्याप कोणतीही चाचणी पूर्ण केलेली नाही.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: CERTIFICATES ==================== -->
+    <section id="certificates" class="page hide">
+      <div class="panel no-print">
+        <h2>🏅 सराव प्राविण्य प्रमाणपत्र (Achievement Certificate)</h2>
+        <p class="muted small">पूर्ण केलेल्या Mock Test मधून प्रमाणपत्र निवडा किंवा खाली तुमचे नाव संपादित करून प्रिंट / PDF डाउनलोड करा.</p>
+
+        <div class="grid-2" style="margin-top:10px">
+          <div>
+            <label for="certAttemptSelect">पूर्ण केलेली चाचणी निवडा</label>
+            <select id="certAttemptSelect"></select>
+          </div>
+          <div>
+            <label for="certCustomNameInput">प्रमाणपत्रावरील विद्यार्थ्याचे नाव (ऐच्छिक)</label>
+            <input type="text" id="certCustomNameInput" placeholder="तुमचे पूर्ण नाव येथे लिहा..." />
+          </div>
+        </div>
+      </div>
+
+      <div id="certificateEmptyNotice" class="panel warning small">
+        प्रमाणपत्र तयार करण्यासाठी आधी किमान एक <b>Mock Test</b> पूर्ण करा.
+      </div>
+
+      <div id="certificatePreviewWrap" class="panel hide">
+        <div class="row no-print" style="margin-bottom:14px">
+          <h3>प्रमाणपत्र पूर्वावलोकन</h3>
+          <div class="row">
+            <button class="btn" id="downloadCertPdfBtn">📥 PDF डाउनलोड करा</button>
+            <button class="btn secondary" onclick="window.print()">🖨️ प्रिंट करा</button>
+          </div>
+        </div>
+
+        <div id="certificateCanvas" class="cert-frame">
+          <div class="cert-border">
+            <div class="cert-badge">PRACTICE ACHIEVEMENT CERTIFICATE • सराव प्राविण्य प्रमाणपत्र</div>
+            <h1 class="cert-title">🎓 NMMS मराठी अभ्यास केंद्र</h1>
+            <p class="cert-subtitle">ऑनलाइन NMMS सराव व्यासपीठ (महाराष्ट्र)</p>
+            <p>हे प्रमाणपत्र देण्यात येते की,</p>
+            <h2 class="cert-student-name" id="certStudentName">विद्यार्थी</h2>
+            <p>यांनी <strong id="certTestName">NMMS सराव परीक्षा</strong> यशस्वीरित्या पूर्ण केली आहे.</p>
+            <div class="cert-score-box">
+              <div><span>एकूण गुण</span><strong id="certTotalMarks">0 / 0</strong></div>
+              <div><span>MAT गुण</span><strong id="certMatMarks">0 / 0</strong></div>
+              <div><span>SAT गुण</span><strong id="certSatMarks">0 / 0</strong></div>
+              <div><span>अचूकता</span><strong id="certPercent">0%</strong></div>
+              <div><span>दिनांक</span><strong id="certDate">-</strong></div>
+            </div>
+            <div class="cert-footer">
+              <div>प्रमाणपत्र क्रमांक: <strong id="certId">NMMS-000000</strong></div>
+              <div>जारीकर्ता: <em>NMMS मराठी अभ्यास केंद्र</em></div>
+            </div>
+            <p class="cert-disclaimer">
+              सरावासाठीचे Achievement Certificate – अधिकृत शासकीय प्रमाणपत्र नाही.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: LOCAL QUESTION MANAGEMENT ==================== -->
+    <section id="manage" class="page hide">
+      <div class="panel">
+        <div class="row">
+          <div>
+            <h2>🛠️ स्थानिक प्रश्नसंच व्यवस्थापन (Local Question Bank)</h2>
+            <p class="muted small">हे सर्व बदल केवळ तुमच्या या ब्राउझरमधील LocalStorage मध्ये जतन होतात (क्लाउड किंवा सर्व्हरवर नाही).</p>
+          </div>
+          <span class="pill" id="manageTotalPill">एकूण प्रश्न: 0</span>
+        </div>
+
+        <div class="warning small" style="margin:12px 0">
+          <b>महत्त्वाची तांत्रिक नोंद:</b> हे स्थानिक (Client-side) व्यवस्थापन साधन आहे. कोणताही पासवर्ड किंवा सर्व्हर सुरक्षा नसल्याने हे फक्त तुमच्या वैयक्तिक ब्राउझरमधील सराव प्रश्नसंच वाढवण्यासाठी आणि बॅकअप घेण्यासाठी आहे.
+        </div>
+
+        <!-- Add Single Question -->
+        <div class="tile" style="margin-bottom:16px">
+          <h3>➕ नवीन प्रश्न जोडा</h3>
+          <form id="addQuestionForm">
+            <div class="grid-3">
+              <div>
+                <label for="qSection">विभाग *</label>
+                <select id="qSection" required>
+                  <option value="MAT">MAT</option>
+                  <option value="SAT">SAT</option>
+                </select>
+              </div>
+              <div>
+                <label for="qSubject">विषय *</label>
+                <select id="qSubject" required></select>
+              </div>
+              <div>
+                <label for="qTopic">घटक (Topic) *</label>
+                <input type="text" id="qTopic" required placeholder="उदा. संख्या मालिका किंवा शेकडेवारी" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label for="qDifficulty">काठिण्य पातळी *</label>
+                <select id="qDifficulty" required>
+                  <option value="सोपे">सोपे</option>
+                  <option value="मध्यम">मध्यम</option>
+                  <option value="कठीण">कठीण</option>
+                </select>
+              </div>
+              <div>
+                <label for="qAnswer">अचूक पर्याय *</label>
+                <select id="qAnswer" required>
+                  <option value="0">पर्याय A</option>
+                  <option value="1">पर्याय B</option>
+                  <option value="2">पर्याय C</option>
+                  <option value="3">पर्याय D</option>
+                </select>
+              </div>
+            </div>
+            <label for="qText">प्रश्न (मराठीत) *</label>
+            <textarea id="qText" rows="2" required placeholder="संपूर्ण प्रश्न येथे लिहा..."></textarea>
+            <div class="grid-2">
+              <div><label for="qOpt0">पर्याय A *</label><input type="text" id="qOpt0" required /></div>
+              <div><label for="qOpt1">पर्याय B *</label><input type="text" id="qOpt1" required /></div>
+              <div><label for="qOpt2">पर्याय C *</label><input type="text" id="qOpt2" required /></div>
+              <div><label for="qOpt3">पर्याय D *</label><input type="text" id="qOpt3" required /></div>
+            </div>
+            <label for="qExplanation">मराठी स्पष्टीकरण *</label>
+            <input type="text" id="qExplanation" required placeholder="उत्तराचे अचूक स्पष्टीकरण लिहा..." />
+            <button type="submit" class="btn" style="margin-top:12px">प्रश्न जतन करा</button>
+          </form>
+        </div>
+
+        <!-- Import / Export / Backup -->
+        <div class="tile" style="margin-bottom:16px">
+          <h3>📥 आयात, निर्यात आणि बॅकअप (JSON / CSV)</h3>
+          <p class="muted small">JSON किंवा CSV फाईलमधून प्रश्न जोडा. डुप्लिकेट प्रश्न आपोआप वगळले जातात.</p>
+          <input type="file" id="bulkFileInput" accept=".json,.csv" />
+          <div class="row" style="margin-top:10px">
+            <button class="btn" id="importBulkBtn">फाईल आयात करा</button>
+            <button class="btn secondary" id="exportJsonBtn">प्रश्नसंच JSON निर्यात करा</button>
+            <button class="btn secondary" id="exportCsvBtn">प्रश्नसंच CSV निर्यात करा</button>
+            <button class="btn secondary" id="backupFullBtn">संपूर्ण डेटा बॅकअप (JSON)</button>
+            <button class="btn danger-btn" id="restoreDefaultBankBtn">मूळ प्रश्नसंच पुनर्स्थापित करा</button>
+          </div>
+        </div>
+
+        <!-- Search & View Questions -->
+        <div class="tile">
+          <div class="row">
+            <h3>📋 उपलब्ध प्रश्नसंच यादी</h3>
+            <span class="small muted" id="manageBreakdownText"></span>
+          </div>
+          <input type="text" id="manageSearchInput" placeholder="प्रश्न, विषय किंवा घटक शोधा..." style="margin:10px 0" />
+          <div id="manageQuestionList" class="admin-q-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="modal-backdrop hide" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>परीक्षा अंतिम सबमिट करायची का?</h3>
+      <p id="submitSummaryText">तुम्ही सर्व प्रश्नांची उत्तरे तपासली आहेत का?</p>
+      <div class="row" style="margin-top:16px;justify-content:center">
+        <button class="btn secondary" id="cancelSubmitBtn">नाही, परत जा</button>
+        <button class="btn danger-btn" id="confirmSubmitBtn">होय, निकाल पहा</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    NMMS मराठी अभ्यास केंद्र • महाराष्ट्र राज्य इयत्ता ८ वी शिष्यवृत्ती सराव व्यासपीठ • ब्राउझर LocalStorage आधारित
+  </footer>
+
+  <script>
+    // ==================== 1. VERIFIED MARATHI QUESTION BANK (NO DUPLICATES, NO FAKE KEYS) ====================
+    const DEFAULT_QUESTIONS = [
+      // -------------------- MAT: संख्या मालिका --------------------
+      {
+        id: "MAT-NUM-01", section: "MAT", subject: "MAT", topic: "संख्या मालिका", difficulty: "सोपे",
+        question: "मालिका पूर्ण करा: 4, 9, 16, 25, 36, ?",
+        options: ["42", "49", "54", "64"], answer: 1,
+        explanation: "दिलेल्या संख्या अनुक्रमे 2², 3², 4², 5², 6² आहेत. पुढील संख्या 7² = 49 येईल."
+      },
+      {
+        id: "MAT-NUM-02", section: "MAT", subject: "MAT", topic: "संख्या मालिका", difficulty: "मध्यम",
+        question: "प्रश्नचिन्हाच्या जागी कोणती संख्या येईल? 2, 6, 12, 20, 30, ?",
+        options: ["36", "40", "42", "44"], answer: 2,
+        explanation: "फरक अनुक्रमे +4, +6, +8, +10 असा वाढत आहे. म्हणून 30 + 12 = 42."
+      },
+      {
+        id: "MAT-NUM-03", section: "MAT", subject: "MAT", topic: "संख्या मालिका", difficulty: "मध्यम",
+        question: "पुढील संख्या ओळखा: 1, 8, 27, 64, 125, ?",
+        options: ["196", "216", "225", "256"], answer: 1,
+        explanation: "दिलेल्या संख्या 1³, 2³, 3³, 4³, 5³ आहेत. पुढील घन संख्या 6³ = 216 आहे."
+      },
+      {
+        id: "MAT-NUM-04", section: "MAT", subject: "MAT", topic: "संख्या मालिका", difficulty: "कठीण",
+        question: "मालिका पूर्ण करा: 3, 7, 15, 31, 63, ?",
+        options: ["95", "125", "127", "129"], answer: 2,
+        explanation: "प्रत्येक संख्येला 2 ने गुणून 1 मिळवले आहे: (63 × 2) + 1 = 127."
+      },
+      {
+        id: "MAT-NUM-05", section: "MAT", subject: "MAT", topic: "संख्या मालिका", difficulty: "सोपे",
+        question: "मालिका पूर्ण करा: 85, 78, 71, 64, ?",
+        options: ["55", "56", "57", "58"], answer: 2,
+        explanation: "प्रत्येक पदातून 7 वजा केले आहेत: 64 - 7 = 57."
+      },
+
+      // -------------------- MAT: अक्षर मालिका --------------------
+      {
+        id: "MAT-ALP-01", section: "MAT", subject: "MAT", topic: "अक्षर मालिका", difficulty: "सोपे",
+        question: "अक्षर मालिका पूर्ण करा: B, E, H, K, ?",
+        options: ["M", "N", "O", "P"], answer: 1,
+        explanation: "प्रत्येक अक्षराच्या पुढे 3 अक्षरे मोजली आहेत (K + 3 = N)."
+      },
+      {
+        id: "MAT-ALP-02", section: "MAT", subject: "MAT", topic: "अक्षर मालिका", difficulty: "मध्यम",
+        question: "पुढील पद शोधा: AZ, BY, CX, DW, ?",
+        options: ["EU", "EV", "FV", "EW"], answer: 1,
+        explanation: "पहिले अक्षर क्रमाने पुढे जाते (A, B, C, D, E) आणि दुसरे अक्षर उलट क्रमाने येते (Z, Y, X, W, V)."
+      },
+      {
+        id: "MAT-ALP-03", section: "MAT", subject: "MAT", topic: "अक्षर मालिका", difficulty: "मध्यम",
+        question: "मालिका पूर्ण करा: ACE, GIK, MOQ, ?",
+        options: ["RTU", "SUW", "STV", "TVX"], answer: 1,
+        explanation: "प्रत्येक गटात एक अक्षर सोडून पुढील अक्षर घेतले आहे. Q नंतर R सोडून S, T सोडून U, V सोडून W येईल (SUW)."
+      },
+      {
+        id: "MAT-ALP-04", section: "MAT", subject: "MAT", topic: "अक्षर मालिका", difficulty: "कठीण",
+        question: "मालिका पूर्ण करा: Z, X, U, Q, L, ?",
+        options: ["E", "F", "G", "H"], answer: 1,
+        explanation: "अक्षरांचा क्रमांक अनुक्रमे -2, -3, -4, -5 असा कमी होत आहे. L(12) - 6 = F(6)."
+      },
+
+      // -------------------- MAT: समानता --------------------
+      {
+        id: "MAT-ANA-01", section: "MAT", subject: "MAT", topic: "समानता", difficulty: "सोपे",
+        question: "भारत : नवी दिल्ली :: महाराष्ट्र : ?",
+        options: ["पुणे", "नागपूर", "मुंबई", "नाशिक"], answer: 2,
+        explanation: "भारताची राजधानी नवी दिल्ली आहे, त्याप्रमाणे महाराष्ट्राची राजधानी मुंबई आहे."
+      },
+      {
+        id: "MAT-ANA-02", section: "MAT", subject: "MAT", topic: "समानता", difficulty: "सोपे",
+        question: "तापमापी : तापमान :: बॅरोमीटर : ?",
+        options: ["हवेचा दाब", "पाऊस", "आर्द्रता", "वाऱ्याचा वेग"], answer: 0,
+        explanation: "तापमापी तापमान मोजण्यासाठी, तर बॅरोमीटर वातावरणातील हवेचा दाब मोजण्यासाठी वापरतात."
+      },
+      {
+        id: "MAT-ANA-03", section: "MAT", subject: "MAT", topic: "समानता", difficulty: "मध्यम",
+        question: "8 : 64 :: 11 : ?",
+        options: ["110", "111", "121", "132"], answer: 2,
+        explanation: "पहिल्या संख्येचा वर्ग दुसरी संख्या आहे (8² = 64). म्हणून 11² = 121."
+      },
+      {
+        id: "MAT-ANA-04", section: "MAT", subject: "MAT", topic: "समानता", difficulty: "कठीण",
+        question: "5 : 130 :: 6 : ?",
+        options: ["216", "222", "210", "180"], answer: 1,
+        explanation: "5³ + 5 = 125 + 5 = 130. त्याप्रमाणे 6³ + 6 = 216 + 6 = 222."
+      },
+
+      // -------------------- MAT: वर्गीकरण --------------------
+      {
+        id: "MAT-CLS-01", section: "MAT", subject: "MAT", topic: "वर्गीकरण", difficulty: "सोपे",
+        question: "गटात न बसणारी संख्या ओळखा: 11, 13, 17, 21",
+        options: ["11", "13", "17", "21"], answer: 3,
+        explanation: "11, 13 व 17 या मूळ संख्या आहेत, तर 21 ही संयुक्त संख्या (3 × 7) आहे."
+      },
+      {
+        id: "MAT-CLS-02", section: "MAT", subject: "MAT", topic: "वर्गीकरण", difficulty: "सोपे",
+        question: "वेगळा घटक ओळखा: गोदावरी, कृष्णा, तापी, सह्याद्री",
+        options: ["गोदावरी", "कृष्णा", "तापी", "सह्याद्री"], answer: 3,
+        explanation: "गोदावरी, कृष्णा व तापी या नद्या आहेत, तर सह्याद्री ही पर्वतरांग आहे."
+      },
+      {
+        id: "MAT-CLS-03", section: "MAT", subject: "MAT", topic: "वर्गीकरण", difficulty: "मध्यम",
+        question: "गटात न बसणारा पर्याय निवडा: लोखंड, तांबे, पितळ, अ‍ॅल्युमिनियम",
+        options: ["लोखंड", "तांबे", "पितळ", "अ‍ॅल्युमिनियम"], answer: 2,
+        explanation: "लोखंड, तांबे व अ‍ॅल्युमिनियम ही मूलद्रव्ये (शुद्ध धातू) आहेत, तर पितळ हे तांबे व जस्त यांचे संमिश्र आहे."
+      },
+      {
+        id: "MAT-CLS-04", section: "MAT", subject: "MAT", topic: "वर्गीकरण", difficulty: "मध्यम",
+        question: "वेगळा घटक ओळखा: 27, 64, 125, 144",
+        options: ["27", "64", "125", "144"], answer: 3,
+        explanation: "27 (3³), 64 (4³), 125 (5³) या पूर्ण घन संख्या आहेत, तर 144 (12²) ही वर्ग संख्या आहे."
+      },
+
+      // -------------------- MAT: सांकेतिक भाषा --------------------
+      {
+        id: "MAT-COD-01", section: "MAT", subject: "MAT", topic: "सांकेतिक भाषा", difficulty: "सोपे",
+        question: "एका सांकेतिक भाषेत PEN हा शब्द QFO असा लिहिला, तर BOOK हा शब्द कसा लिहाल?",
+        options: ["CPPL", "CPOL", "BPPL", "CQPL"], answer: 0,
+        explanation: "प्रत्येक अक्षराच्या पुढील लगतचे अक्षर घेतले आहे: B→C, O→P, O→P, K→L (CPPL)."
+      },
+      {
+        id: "MAT-COD-02", section: "MAT", subject: "MAT", topic: "सांकेतिक भाषा", difficulty: "मध्यम",
+        question: "जर A = 1, BAT = 23 असेल, तर MAN = किती?",
+        options: ["26", "27", "28", "29"], answer: 2,
+        explanation: "वर्णमालेतील स्थानानुसार M(13) + A(1) + N(14) = 28."
+      },
+      {
+        id: "MAT-COD-03", section: "MAT", subject: "MAT", topic: "सांकेतिक भाषा", difficulty: "कठीण",
+        question: "एका सांकेतिक भाषेत 'आकाश निळे आहे' म्हणजे 'पाणी हिरवे आहे' आणि 'हिरवे गवत असते' म्हणजे 'पिवळे गवत असते', तर पाण्याचा रंग कोणता?",
+        options: ["निळा", "हिरवा", "पिवळा", "पांढरा"], answer: 1,
+        explanation: "सांकेतिक भाषेनुसार 'पाणी हिरवे आहे' असे दिले असल्याने पाण्याचा रंग हिरवा राहील."
+      },
+
+      // -------------------- MAT: दिशा ज्ञान --------------------
+      {
+        id: "MAT-DIR-01", section: "MAT", subject: "MAT", topic: "दिशा ज्ञान", difficulty: "सोपे",
+        question: "सूर्योदयाच्या वेळी सूर्याकडे तोंड करून उभे राहिल्यास आपल्या उजव्या हाताला कोणती दिशा असेल?",
+        options: ["उत्तर", "दक्षिण", "पूर्व", "पश्चिम"], answer: 1,
+        explanation: "सूर्योदयावेळी तोंड पूर्वेकडे असते, त्यामुळे उजव्या हाताला दक्षिण दिशा असते."
+      },
+      {
+        id: "MAT-DIR-02", section: "MAT", subject: "MAT", topic: "दिशा ज्ञान", difficulty: "मध्यम",
+        question: "अजय पश्चिमेकडे तोंड करून उभा आहे. तो घड्याळाच्या काट्याच्या विरुद्ध दिशेने 90° वळला, तर त्याचे तोंड कोणत्या दिशेला असेल?",
+        options: ["उत्तर", "दक्षिण", "पूर्व", "वायव्य"], answer: 1,
+        explanation: "पश्चिमेकडून घड्याळाच्या विरुद्ध दिशेने 90° वळल्यास दक्षिण दिशा येते."
+      },
+      {
+        id: "MAT-DIR-03", section: "MAT", subject: "MAT", topic: "दिशा ज्ञान", difficulty: "कठीण",
+        question: "नेहा उत्तरेकडे 6 किमी चालत गेली व नंतर पूर्वेकडे वळून 8 किमी चालली, तर ती मूळ ठिकाणापासून सरळ रेषेत किती अंतरावर आहे?",
+        options: ["14 किमी", "10 किमी", "12 किमी", "2 किमी"], answer: 1,
+        explanation: "पायथागोरस प्रमेयानुसार अंतर = √(6² + 8²) = √(36 + 64) = √100 = 10 किमी."
+      },
+
+      // -------------------- MAT: नातेसंबंध --------------------
+      {
+        id: "MAT-REL-01", section: "MAT", subject: "MAT", topic: "नातेसंबंध", difficulty: "सोपे",
+        question: "राजूच्या वडिलांची एकुलती एक बहीण राजूची कोण लागते?",
+        options: ["मावशी", "आत्या", "काकू", "आजी"], answer: 1,
+        explanation: "वडिलांच्या बहिणीला आत्या म्हणतात."
+      },
+      {
+        id: "MAT-REL-02", section: "MAT", subject: "MAT", topic: "नातेसंबंध", difficulty: "मध्यम",
+        question: "स्नेहा ही रोहितची बहीण आहे. रोहितचे वडील हे मीनाचे पती आहेत, तर मीना स्नेहाची कोण लागते?",
+        options: ["आई", "आजी", "मावशी", "बहीण"], answer: 0,
+        explanation: "स्नेहा आणि रोहित भावंडे आहेत. त्यांच्या वडिलांची पत्नी मीना म्हणजेच स्नेहाची आई आहे."
+      },
+      {
+        id: "MAT-REL-03", section: "MAT", subject: "MAT", topic: "नातेसंबंध", difficulty: "कठीण",
+        question: "एका छायाचित्राकडे बोट दाखवून समीर म्हणाला, 'ही माझ्या आजोबांच्या एकुलत्या एक मुलाची मुलगी आहे.' तर ती मुलगी समीरची कोण लागते?",
+        options: ["मावशी", "आत्या", "बहीण", "चुलत बहीण"], answer: 2,
+        explanation: "आजोबांचा एकुलता एक मुलगा म्हणजे समीरचे वडील आणि त्यांची मुलगी म्हणजे समीरची बहीण."
+      },
+
+      // -------------------- MAT: आकृती व तर्कशक्ती --------------------
+      {
+        id: "MAT-FIG-01", section: "MAT", subject: "MAT", topic: "आकृती व तर्कशक्ती", difficulty: "मध्यम",
+        question: "एका चौरसाचे दोन्ही कर्ण एकमेकांना छेदल्यास त्या आकृतीत एकूण किती त्रिकोण तयार होतात?",
+        options: ["4", "6", "8", "10"], answer: 2,
+        explanation: "४ लहान त्रिकोण आणि २-२ भाग एकत्र करून बनणारे ४ मोठे त्रिकोण असे एकूण 8 त्रिकोण तयार होतात."
+      },
+      {
+        id: "MAT-FIG-02", section: "MAT", subject: "MAT", topic: "आकृती व तर्कशक्ती", difficulty: "मध्यम",
+        question: "घड्याळात ४ वाजले असतील, तर उभ्या आरशात पाहिल्यास किती वाजलेले दिसतील?",
+        options: ["८ वाजले", "४ वाजले", "२ वाजले", "१० वाजले"], answer: 0,
+        explanation: "आरशातील प्रतिमा वेळ = 12:00 - 4:00 = 8:00 वाजले."
+      },
+      {
+        id: "MAT-FIG-03", section: "MAT", subject: "MAT", topic: "आकृती व तर्कशक्ती", difficulty: "कठीण",
+        question: "एका त्रिकोणाच्या शिरोबिंदूतून समोरील बाजूवर २ रेषा काढल्यास एकूण किती त्रिकोण तयार होतात?",
+        options: ["3", "4", "5", "6"], answer: 3,
+        explanation: "पायाचे ३ भाग पडतात; त्यामुळे एकूण त्रिकोण = 1 + 2 + 3 = 6."
+      },
+
+      // -------------------- MAT: क्रमवारी --------------------
+      {
+        id: "MAT-RNK-01", section: "MAT", subject: "MAT", topic: "क्रमवारी", difficulty: "सोपे",
+        question: "एका रांगेत रोहनचा डावीकडून १० वा व उजवीकडून १२ वा क्रमांक आहे, तर त्या रांगेत एकूण किती मुले आहेत?",
+        options: ["22", "21", "20", "23"], answer: 1,
+        explanation: "एकूण मुले = (10 + 12) - 1 = 21."
+      },
+      {
+        id: "MAT-RNK-02", section: "MAT", subject: "MAT", topic: "क्रमवारी", difficulty: "मध्यम",
+        question: "४० विद्यार्थ्यांच्या वर्गात पूजाचा वरून १५ वा क्रमांक आहे, तर तिचा खालून कितवा क्रमांक असेल?",
+        options: ["25 वा", "26 वा", "27 वा", "24 वा"], answer: 1,
+        explanation: "खालून क्रमांक = (40 - 15) + 1 = 26 वा."
+      },
+      {
+        id: "MAT-RNK-03", section: "MAT", subject: "MAT", topic: "क्रमवारी", difficulty: "कठीण",
+        question: "आकाश हा विनयपेक्षा उंच आहे पण सागरपेक्षा ठेंगणा आहे. विनय हा प्रवीणपेक्षा उंच आहे, तर सर्वात उंच कोण?",
+        options: ["आकाश", "विनय", "सागर", "प्रवीण"], answer: 2,
+        explanation: "उंचीचा उतरता क्रम: सागर > आकाश > विनय > प्रवीण. म्हणून सागर सर्वात उंच आहे."
+      },
+
+      // -------------------- MAT: तार्किक विचार --------------------
+      {
+        id: "MAT-LOG-01", section: "MAT", subject: "MAT", topic: "तार्किक विचार", difficulty: "मध्यम",
+        question: "जर '+' म्हणजे '×' आणि '-' म्हणजे '÷' असेल, तर 18 - 3 + 4 = किती?",
+        options: ["24", "10", "2", "18"], answer: 0,
+        explanation: "चिन्हे बदलल्यास: (18 ÷ 3) × 4 = 6 × 4 = 24."
+      },
+      {
+        id: "MAT-LOG-02", section: "MAT", subject: "MAT", topic: "तार्किक विचार", difficulty: "मध्यम",
+        question: "आज सोमवार असेल, तर आजपासून १५ दिवसांनी कोणता वार येईल?",
+        options: ["सोमवार", "मंगळवार", "बुधवार", "रविवार"], answer: 1,
+        explanation: "15 ÷ 7 केल्यास बाकी 1 उरते. सोमवार + 1 दिवस = मंगळवार."
+      },
+      {
+        id: "MAT-LOG-03", section: "MAT", subject: "MAT", topic: "तार्किक विचार", difficulty: "कठीण",
+        question: "एका वर्षी १५ ऑगस्टला रविवार असेल, तर त्याच वर्षी ५ सप्टेंबरला कोणता वार असेल?",
+        options: ["शनिवार", "रविवार", "सोमवार", "मंगळवार"], answer: 1,
+        explanation: "ऑगस्टचे उरलेले १६ दिवस + सप्टेंबरचे ५ दिवस = २१ दिवस. २१ ला ७ ने पूर्ण भाग जातो, म्हणून रविवारच येईल."
+      },
+
+      // -------------------- SAT: गणित --------------------
+      {
+        id: "SAT-MTH-01", section: "SAT", subject: "गणित", topic: "शेकडेवारी", difficulty: "सोपे",
+        question: "800 च्या 25% बरोबर किती?",
+        options: ["150", "200", "250", "400"], answer: 1,
+        explanation: "800 × (25 / 100) = 8 × 25 = 200."
+      },
+      {
+        id: "SAT-MTH-02", section: "SAT", subject: "गणित", topic: "घातांक", difficulty: "मध्यम",
+        question: "(3²)³ ची किंमत किती?",
+        options: ["27", "81", "243", "729"], answer: 3,
+        explanation: "(aᵐ)ⁿ = aᵐˣⁿ नियमानुसार 3²ˣ³ = 3⁶ = 729."
+      },
+      {
+        id: "SAT-MTH-03", section: "SAT", subject: "गणित", topic: "बैजिक राशी", difficulty: "मध्यम",
+        question: "(x + 5)(x - 5) चा विस्तार कोणता?",
+        options: ["x² + 25", "x² - 25", "x² - 10x + 25", "2x - 25"], answer: 1,
+        explanation: "(a + b)(a - b) = a² - b² सूत्रानुसार x² - 5² = x² - 25."
+      },
+      {
+        id: "SAT-MTH-04", section: "SAT", subject: "गणित", topic: "भूमिती", difficulty: "मध्यम",
+        question: "ज्या वर्तुळाची त्रिज्या 14 सेमी आहे, त्या वर्तुळाचा परीघ किती? (π = 22/7)",
+        options: ["44 सेमी", "88 सेमी", "154 सेमी", "616 सेमी"], answer: 1,
+        explanation: "परीघ = 2πr = 2 × (22/7) × 14 = 2 × 22 × 2 = 88 सेमी."
+      },
+      {
+        id: "SAT-MTH-05", section: "SAT", subject: "गणित", topic: "समीकरणे", difficulty: "सोपे",
+        question: "जर 4x + 3 = 27 असेल, तर x ची किंमत किती?",
+        options: ["5", "6", "7", "8"], answer: 1,
+        explanation: "4x = 27 - 3 = 24 → x = 24 / 4 = 6."
+      },
+      {
+        id: "SAT-MTH-06", section: "SAT", subject: "गणित", topic: "नफा-तोटा", difficulty: "कठीण",
+        question: "500 रुपयांची वस्तू 575 रुपयांना विकली, तर शेकडा नफा किती झाला?",
+        options: ["12%", "15%", "18%", "25%"], answer: 1,
+        explanation: "नफा = 575 - 500 = 75 रु. शेकडा नफा = (75 / 500) × 100 = 15%."
+      },
+      {
+        id: "SAT-MTH-07", section: "SAT", subject: "गणित", topic: "सरासरी", difficulty: "सोपे",
+        question: "10, 20, 30, 40 आणि 50 या संख्यांची सरासरी किती?",
+        options: ["25", "30", "35", "40"], answer: 1,
+        explanation: "सरासरी = (10 + 20 + 30 + 40 + 50) / 5 = 150 / 5 = 30."
+      },
+
+      // -------------------- SAT: विज्ञान --------------------
+      {
+        id: "SAT-SCI-01", section: "SAT", subject: "विज्ञान", topic: "बल व दाब", difficulty: "सोपे",
+        question: "दाबाचे SI पद्धतीतील एकक कोणते आहे?",
+        options: ["न्यूटन", "पास्कल", "जूल", "वॅट"], answer: 1,
+        explanation: "दाबाचे SI एकक पास्कल (Pa) किंवा न्यूटन/चौ.मी. आहे."
+      },
+      {
+        id: "SAT-SCI-02", section: "SAT", subject: "विज्ञान", topic: "पेशी रचना", difficulty: "सोपे",
+        question: "पेशीचे 'ऊर्जा केंद्र' (Powerhouse of the cell) म्हणून कोणत्या अंगकाला ओळखले जाते?",
+        options: ["केंद्रक", "तंतुकणिका (मायटोकॉन्ड्रिया)", "रायबोझोम्स", "हरितलवक"], answer: 1,
+        explanation: "तंतुकणिका (Mitochondria) पेशीमध्ये ATP च्या स्वरूपात ऊर्जा तयार करतात."
+      },
+      {
+        id: "SAT-SCI-03", section: "SAT", subject: "विज्ञान", topic: "वनस्पती ऊती", difficulty: "मध्यम",
+        question: "वनस्पतींमध्ये मुळांकडून पानांकडे पाणी व क्षार वाहून नेणारी ऊती कोणती?",
+        options: ["रसवाहिनी (फ्लोएम)", "जलवाहिनी (झायलम)", "अभिस्तर ऊती", "मूलऊती"], answer: 1,
+        explanation: "जलवाहिनी (Xylem) मुळांनी शोषलेले पाणी व क्षार वनस्पतीच्या सर्व भागांपर्यंत पोहोचवते."
+      },
+      {
+        id: "SAT-SCI-04", section: "SAT", subject: "विज्ञान", topic: "आम्ल व आम्लारी", difficulty: "मध्यम",
+        question: "लिंबाच्या रसामध्ये प्रामुख्याने कोणते आम्ल आढळते?",
+        options: ["लॅक्टिक आम्ल", "सायट्रिक आम्ल", "अ‍ॅसिटिक आम्ल", "टार्टारिक आम्ल"], answer: 1,
+        explanation: "लिंबू आणि संत्री यांसारख्या फळांमध्ये सायट्रिक आम्ल असते."
+      },
+      {
+        id: "SAT-SCI-05", section: "SAT", subject: "विज्ञान", topic: "प्रकाश", difficulty: "कठीण",
+        question: "निरोगी मानवी डोळ्यासाठी सुस्पष्ट दृष्टीचे लघुत्तम अंतर किती असते?",
+        options: ["25 मीटर", "25 सेमी", "15 सेमी", "50 सेमी"], answer: 1,
+        explanation: "निरोगी मानवी डोळ्यासाठी सुस्पष्ट दृष्टीचे लघुत्तम अंतर 25 सेमी असते."
+      },
+      {
+        id: "SAT-SCI-06", section: "SAT", subject: "विज्ञान", topic: "ध्वनी", difficulty: "सोपे",
+        question: "ध्वनीचे प्रसारण खालीलपैकी कशातून होऊ शकत नाही?",
+        options: ["हवा", "पाणी", "लोखंड", "निर्वात पोकळी"], answer: 3,
+        explanation: "ध्वनी यांत्रिक लहरी असल्याने त्यांच्या प्रसारणासाठी माध्यमाची आवश्यकता असते; निर्वातात ध्वनी प्रसारित होत नाही."
+      },
+      {
+        id: "SAT-SCI-07", section: "SAT", subject: "विज्ञान", topic: "रसायने", difficulty: "मध्यम",
+        question: "खाण्याच्या सोड्याचे रासायनिक सूत्र कोणते आहे?",
+        options: ["NaCl", "NaHCO₃", "Na₂CO₃", "CaCO₃"], answer: 1,
+        explanation: "खाण्याच्या सोड्याचे रासायनिक नाव सोडियम बायकार्बोनेट असून सूत्र NaHCO₃ आहे."
+      },
+
+      // -------------------- SAT: इतिहास --------------------
+      {
+        id: "SAT-HIS-01", section: "SAT", subject: "इतिहास", topic: "स्वराज्य स्थापना", difficulty: "सोपे",
+        question: "छत्रपती शिवाजी महाराजांचा राज्याभिषेक कोणत्या किल्ल्यावर झाला?",
+        options: ["प्रतापगड", "सिंहगड", "रायगड", "राजगड"], answer: 2,
+        explanation: "६ जून १६७४ रोजी रायगड किल्ल्यावर छत्रपती शिवाजी महाराजांचा राज्याभिषेक संपन्न झाला."
+      },
+      {
+        id: "SAT-HIS-02", section: "SAT", subject: "इतिहास", topic: "१८५७ चा स्वातंत्र्यलढा", difficulty: "मध्यम",
+        question: "१८५७ च्या उठावातील पहिले हुतात्मा कोण होते?",
+        options: ["तात्या टोपे", "मंगल पांडे", "नानासाहेब पेशवे", "कुंवरसिंह"], answer: 1,
+        explanation: "बराकपूर छावणीतील सैनिक मंगल पांडे यांनी १८५७ च्या स्वातंत्र्यलढ्याची पहिली ठिणगी टाकली."
+      },
+      {
+        id: "SAT-HIS-03", section: "SAT", subject: "इतिहास", topic: "समाजसुधारक", difficulty: "सोपे",
+        question: "'सत्यशोधक समाजाची' स्थापना कोणी केली?",
+        options: ["महात्मा जोतीराव फुले", "राजर्षी शाहू महाराज", "डॉ. बाबासाहेब आंबेडकर", "महर्षी धोंडो केशव कर्वे"], answer: 0,
+        explanation: "२४ सप्टेंबर १८७३ रोजी पुणे येथे महात्मा जोतीराव फुले यांनी सत्यशोधक समाजाची स्थापना केली."
+      },
+      {
+        id: "SAT-HIS-04", section: "SAT", subject: "इतिहास", topic: "स्वातंत्र्य चळवळ", difficulty: "मध्यम",
+        question: "महात्मा गांधींनी १९३० मध्ये मिठाचा सत्याग्रह कोठे केला?",
+        options: ["साबरमती", "दांडी", "चंपारण्य", "खेडा"], answer: 1,
+        explanation: "१२ मार्च १९३० रोजी साबरमती आश्रमातून निघून ६ एप्रिल १९३० रोजी दांडी येथे महात्मा गांधींनी मिठाचा सत्याग्रह केला."
+      },
+      {
+        id: "SAT-HIS-05", section: "SAT", subject: "इतिहास", topic: "क्रांतिकारक", difficulty: "कठीण",
+        question: "'अभिनव भारत' या क्रांतिकारी संघटनेची स्थापना कोणी केली?",
+        options: ["वासुदेव बळवंत फडके", "विनायक दामोदर सावरकर", "चाफेकर बंधू", "भगतसिंग"], answer: 1,
+        explanation: "१९०४ मध्ये स्वातंत्र्यवीर विनायक दामोदर सावरकर यांनी 'अभिनव भारत' या संघटनेची स्थापना केली."
+      },
+
+      // -------------------- SAT: भूगोल --------------------
+      {
+        id: "SAT-GEO-01", section: "SAT", subject: "भूगोल", topic: "महाराष्ट्र प्राकृतिक", difficulty: "सोपे",
+        question: "सह्याद्री पर्वतरांगांना दुसरे कोणते नाव आहे?",
+        options: ["पूर्व घाट", "पश्चिम घाट", "सातपुडा पर्वत", "अरवली पर्वत"], answer: 1,
+        explanation: "महाराष्ट्राच्या पश्चिमेस उत्तर-दक्षिण पसरलेल्या सह्याद्री पर्वतरांगांना पश्चिम घाट म्हणतात."
+      },
+      {
+        id: "SAT-GEO-02", section: "SAT", subject: "भूगोल", topic: "पृथ्वीचे अंतरंग", difficulty: "मध्यम",
+        question: "पृथ्वीच्या सर्वात बाहेरील घन थराला काय म्हणतात?",
+        options: ["प्रावरण", "बाह्य गाभा", "भूकवच", "अंतर्गाभा"], answer: 2,
+        explanation: "पृथ्वीच्या सर्वात बाहेरील थराला भूकवच (Crust) असे म्हणतात."
+      },
+      {
+        id: "SAT-GEO-03", section: "SAT", subject: "भूगोल", topic: "महाराष्ट्रातील नद्या", difficulty: "मध्यम",
+        question: "महाराष्ट्रातील सर्वात लांब नदी कोणती आहे?",
+        options: ["कृष्णा", "भीमा", "गोदावरी", "तापी"], answer: 2,
+        explanation: "नाशिक जिल्ह्यातील त्र्यंबकेश्वर येथे उगम पावणारी गोदावरी ही महाराष्ट्रातील सर्वात लांब नदी आहे."
+      },
+      {
+        id: "SAT-GEO-04", section: "SAT", subject: "भूगोल", topic: "खडक व मृदा", difficulty: "कठीण",
+        question: "महाराष्ट्राच्या पठारी प्रदेशात प्रामुख्याने कोणता अग्निजन्य खडक आढळतो?",
+        options: ["ग्रॅनाईट", "बेसाल्ट", "वालुकाश्म", "संगमरवर"], answer: 1,
+        explanation: "दख्खनच्या पठारावर ज्वालामुखीच्या उद्रेकातून तयार झालेला बेसाल्ट हा अग्निजन्य खडक मोठ्या प्रमाणात आढळतो."
+      },
+      {
+        id: "SAT-GEO-05", section: "SAT", subject: "भूगोल", topic: "अक्षवृत्त व रेखावृत्त", difficulty: "सोपे",
+        question: "पृथ्वीवरील सर्वात मोठे अक्षवृत्त कोणते आहे?",
+        options: ["कर्कवृत्त", "मकरवृत्त", "विषुववृत्त", "आर्क्टिक वृत्त"], answer: 2,
+        explanation: "०° अक्षवृत्त म्हणजेच विषुववृत्त हे पृथ्वीवरील सर्वात मोठे अक्षवृत्त आहे."
+      },
+
+      // -------------------- SAT: नागरिकशास्त्र --------------------
+      {
+        id: "SAT-CIV-01", section: "SAT", subject: "नागरिकशास्त्र", topic: "भारतीय संविधान", difficulty: "सोपे",
+        question: "भारतीय संविधानाच्या मसुदा समितीचे अध्यक्ष कोण होते?",
+        options: ["डॉ. राजेंद्र प्रसाद", "डॉ. बाबासाहेब आंबेडकर", "पंडित जवाहरलाल नेहरू", "सरदार वल्लभभाई पटेल"], answer: 1,
+        explanation: "डॉ. बाबासाहेब आंबेडकर हे भारतीय संविधानाच्या मसुदा समितीचे अध्यक्ष होते."
+      },
+      {
+        id: "SAT-CIV-02", section: "SAT", subject: "नागरिकशास्त्र", topic: "संसद", difficulty: "सोपे",
+        question: "भारतीय संसदेची दोन सभागृहे कोणती आहेत?",
+        options: ["लोकसभा आणि विधानसभा", "लोकसभा आणि राज्यसभा", "विधानसभा आणि विधानपरिषद", "ग्रामसभा आणि पंचायत समिती"], answer: 1,
+        explanation: "भारतीय संसदेत राष्ट्रपती, लोकसभा (कनिष्ठ सभागृह) आणि राज्यसभा (वरिष्ठ सभागृह) यांचा समावेश होतो."
+      },
+      {
+        id: "SAT-CIV-03", section: "SAT", subject: "नागरिकशास्त्र", topic: "मूलभूत हक्क", difficulty: "मध्यम",
+        question: "भारतीय संविधानातील कोणत्या कलमान्वये ६ ते १४ वयोगटातील मुलांना मोफत व सक्तीच्या शिक्षणाचा हक्क दिला आहे?",
+        options: ["कलम १४", "कलम १९", "कलम २१ अ", "कलम ३२"], answer: 2,
+        explanation: "८६ व्या घटनादुरुस्तीनुसार कलम २१ अ अन्वये शिक्षणाचा मूलभूत हक्क समाविष्ट करण्यात आला."
+      },
+      {
+        id: "SAT-CIV-04", section: "SAT", subject: "नागरिकशास्त्र", topic: "स्थानिक शासन संस्था", difficulty: "मध्यम",
+        question: "जिल्हा परिषदेचा प्रशासकीय प्रमुख कोण असतो?",
+        options: ["जिल्हाधिकारी", "मुख्य कार्यकारी अधिकारी (CEO)", "तहसीलदार", "गटविकास अधिकारी"], answer: 1,
+        explanation: "मुख्य कार्यकारी अधिकारी (Chief Executive Officer - CEO) हे जिल्हा परिषदेचे प्रशासकीय प्रमुख असतात."
+      },
+      {
+        id: "SAT-CIV-05", section: "SAT", subject: "नागरिकशास्त्र", topic: "राष्ट्रपती व निवडणूक", difficulty: "कठीण",
+        question: "भारताचे राष्ट्रपती होण्यासाठी किमान वयोमर्यादा किती वर्षे पूर्ण असावी लागते?",
+        options: ["२५ वर्षे", "३० वर्षे", "३५ वर्षे", "४० वर्षे"], answer: 2,
+        explanation: "भारतीय संविधानानुसार राष्ट्रपती पदाच्या उमेदवाराचे वय किमान ३५ वर्षे पूर्ण असणे आवश्यक आहे."
+      }
+    ];
+
+    const MAT_TOPICS = [
+      "संख्या मालिका", "अक्षर मालिका", "समानता", "वर्गीकरण", "सांकेतिक भाषा",
+      "दिशा ज्ञान", "नातेसंबंध", "आकृती व तर्कशक्ती", "क्रमवारी", "तार्किक विचार"
+    ];
+
+    const SAT_SUBJECTS = ["गणित", "विज्ञान", "इतिहास", "भूगोल", "नागरिकशास्त्र"];
+
+    // ==================== 2. SAFE LOCALSTORAGE MANAGER ====================
+    const STORAGE_KEYS = {
+      QUESTIONS: "nmms_mr_questions_v2",
+      ATTEMPTS: "nmms_mr_attempts_v2",
+      PREFS: "nmms_mr_prefs_v2"
+    };
+
+    function safeReadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed !== null && parsed !== undefined ? parsed : fallback;
+      } catch (err) {
+        console.warn("Corrupted LocalStorage recovered for:", key, err);
+        return fallback;
+      }
+    }
+
+    function safeWriteJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (err) {
+        console.error("LocalStorage write error:", err);
+        toast("⚠️ ब्राउझर स्टोरेज भरलेले असल्यामुळे डेटा जतन होऊ शकला नाही.");
+        return false;
+      }
+    }
+
+    function isValidQuestionObj(q) {
+      return (
+        q &&
+        typeof q.question === "string" &&
+        q.question.trim().length > 2 &&
+        Array.isArray(q.options) &&
+        q.options.length === 4 &&
+        q.options.every((o) => typeof o === "string" && o.trim().length > 0) &&
+        Number.isInteger(Number(q.answer)) &&
+        Number(q.answer) >= 0 &&
+        Number(q.answer) <= 3 &&
+        (q.section === "MAT" || q.section === "SAT")
+      );
+    }
+
+    function deduplicateQuestions(list) {
+      const seenText = new Set();
+      const result = [];
+      list.forEach((raw, idx) => {
+        if (!isValidQuestionObj(raw)) return;
+        const normText = raw.question.trim().toLowerCase().replace(/\s+/g, " ");
+        if (seenText.has(normText)) return;
+        seenText.add(normText);
+
+        const sec = raw.section;
+        const subj = sec === "MAT" ? "MAT" : (SAT_SUBJECTS.includes(raw.subject) ? raw.subject : "गणित");
+        result.push({
+          id: raw.id || `${sec}-CUSTOM-${Date.now()}-${idx}`,
+          section: sec,
+          subject: subj,
+          topic: (raw.topic || "सामान्य").trim(),
+          difficulty: ["सोपे", "मध्यम", "कठीण"].includes(raw.difficulty) ? raw.difficulty : "मध्यम",
+          question: raw.question.trim(),
+          options: raw.options.map((o) => o.trim()),
+          answer: Number(raw.answer),
+          explanation: (raw.explanation || "अचूक पर्याय निवडला आहे.").trim()
+        });
+      });
+      return result;
+    }
+
+    // ==================== 3. APPLICATION STATE ====================
+    const state = {
+      questions: [],
+      attempts: [],
+      prefs: {
+        targetExamDate: "2026-12-13",
+        studentName: "",
+        practiceSolvedCount: 0,
+        lastDailyDate: ""
+      },
+      practiceSession: null,
+      exam: {
+        active: false,
+        questions: [],
+        answers: [],
+        markedReview: [],
+        currentIndex: 0,
+        timerId: null,
+        totalSeconds: 0,
+        secondsLeft: 0,
+        title: "",
+        studentName: ""
+      },
+      charts: {
+        subjectBar: null,
+        progressLine: null
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg, duration = 3400) {
+      const box = $("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hide");
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add("hide"), duration);
+    }
+
+    function initStorageState() {
+      const storedQs = safeReadJSON(STORAGE_KEYS.QUESTIONS, null);
+      if (Array.isArray(storedQs) && storedQs.length > 0) {
+        state.questions = deduplicateQuestions(storedQs);
+      } else {
+        state.questions = deduplicateQuestions(DEFAULT_QUESTIONS);
+        safeWriteJSON(STORAGE_KEYS.QUESTIONS, state.questions);
+      }
+
+      const storedAttempts = safeReadJSON(STORAGE_KEYS.ATTEMPTS, []);
+      state.attempts = Array.isArray(storedAttempts) ? storedAttempts : [];
+
+      const storedPrefs = safeReadJSON(STORAGE_KEYS.PREFS, {});
+      state.prefs = {
+        targetExamDate: storedPrefs.targetExamDate || "2026-12-13",
+        studentName: storedPrefs.studentName || "",
+        practiceSolvedCount: Number(storedPrefs.practiceSolvedCount) || 0,
+        lastDailyDate: storedPrefs.lastDailyDate || ""
+      };
+    }
+
+    function savePrefs() {
+      safeWriteJSON(STORAGE_KEYS.PREFS, state.prefs);
+    }
+
+    // ==================== 4. NAVIGATION & COUNTDOWN ====================
+    function navigateTo(pageId) {
+      if (state.exam.active && pageId !== "mock") {
+        toast("⚠️ Mock Test सुरू असताना इतर विभागात जाता येणार नाही. आधी चाचणी सबमिट करा.");
+        return;
+      }
+      document.querySelectorAll(".page").forEach((sec) => sec.classList.add("hide"));
+      const target = $(pageId);
+      if (target) target.classList.remove("hide");
+
+      document.querySelectorAll("#mainNav button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+
+      if (pageId === "home") refreshAllCounts();
+      if (pageId === "mat") populateMatControls();
+      if (pageId === "sat") populateSatControls();
+      if (pageId === "daily") renderDailySetup();
+      if (pageId === "mock") renderMockSetupStatus();
+      if (pageId === "dashboard") renderDashboard();
+      if (pageId === "certificates") renderCertificatesPage();
+      if (pageId === "manage") renderManagePage();
+    }
+    window.navigateTo = navigateTo;
+
+    document.querySelectorAll("#mainNav button").forEach((btn) => {
+      btn.addEventListener("click", () => navigateTo(btn.dataset.page));
+    });
+
+    function formatMarathiDate(isoStr) {
+      try {
+        const d = new Date(`${isoStr}T00:00:00`);
+        if (isNaN(d.getTime())) return isoStr;
+        return d.toLocaleDateString("mr-IN", { day: "numeric", month: "long", year: "numeric" });
+      } catch {
+        return isoStr;
+      }
+    }
+
+    function startCountdown() {
+      $("homeTargetDateInput").value = state.prefs.targetExamDate;
+      $("targetDateDisplay").textContent = formatMarathiDate(state.prefs.targetExamDate);
+
+      function tick() {
+        const target = new Date(`${state.prefs.targetExamDate}T09:00:00+05:30`).getTime();
+        const diff = Math.max(0, target - Date.now());
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        $("cdDays").textContent = String(days).padStart(2, "0");
+        $("cdHours").textContent = String(hours).padStart(2, "0");
+        $("cdMins").textContent = String(mins).padStart(2, "0");
+        $("cdSecs").textContent = String(secs).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    $("updateHomeDateBtn").onclick = () => {
+      const val = $("homeTargetDateInput").value;
+      if (!val) return toast("⚠️ कृपया वैध दिनांक निवडा.");
+      state.prefs.targetExamDate = val;
+      savePrefs();
+      $("targetDateDisplay").textContent = formatMarathiDate(val);
+      toast("✅ लक्ष्य परीक्षा दिनांक जतन केला!");
+    };
+
+    function refreshAllCounts() {
+      const matQs = state.questions.filter((q) => q.section === "MAT");
+      const satQs = state.questions.filter((q) => q.section === "SAT");
+
+      $("homeMatCount").textContent = matQs.length;
+      $("homeSatCount").textContent = satQs.length;
+      $("homeTestsDone").textContent = state.attempts.length;
+      const best = state.attempts.reduce((m, a) => Math.max(m, a.percentage || 0), 0);
+      $("homeBestScore").textContent = best + "%";
+
+      $("matBankPill").textContent = `उपलब्ध MAT प्रश्न: ${matQs.length}`;
+      $("satBankPill").textContent = `उपलब्ध SAT प्रश्न: ${satQs.length}`;
+    }
+
+    // ==================== 5. PRACTICE ENGINE (MAT, SAT, DAILY) ====================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneQuestionWithShuffledOptions(q) {
+      const mapped = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+      const shuffled = shuffleArray(mapped);
+      return {
+        ...q,
+        options: shuffled.map((o) => o.text),
+        answer: shuffled.findIndex((o) => o.isCorrect)
+      };
+    }
+
+    function populateMatControls() {
+      const matQs = state.questions.filter((q) => q.section === "MAT");
+      const availableTopics = [...new Set([...MAT_TOPICS, ...matQs.map((q) => q.topic)])];
+      $("matTopicSelect").innerHTML =
+        `<option value="ALL">सर्व घटक (${matQs.length} प्रश्न)</option>` +
+        availableTopics
+          .map((t) => {
+            const cnt = matQs.filter((q) => q.topic === t).length;
+            return `<option value="${t}">${t} (${cnt})</option>`;
+          })
+          .join("");
+    }
+
+    function populateSatControls() {
+      const subj = $("satSubjectSelect").value;
+      const satQs = state.questions.filter(
+        (q) => q.section === "SAT" && (subj === "ALL" || q.subject === subj)
+      );
+      const topics = [...new Set(satQs.map((q) => q.topic))];
+      $("satTopicSelect").innerHTML =
+        `<option value="ALL">सर्व घटक (${satQs.length} प्रश्न)</option>` +
+        topics.map((t) => `<option value="${t}">${t}</option>`).join("");
+    }
+    $("satSubjectSelect").onchange = populateSatControls;
+
+    function launchPracticeSession(containerId, pool, titleLabel) {
+      if (!pool || pool.length === 0) {
+        toast("⚠️ निवडलेल्या घटकासाठी अद्याप प्रश्न उपलब्ध नाहीत.");
+        return;
+      }
+      const session = {
+        containerId,
+        titleLabel,
+        questions: shuffleArray(pool).map(cloneQuestionWithShuffledOptions),
+        selectedOption: null,
+        submittedAnswers: [],
+        currentIndex: 0
+      };
+      state.practiceSession = session;
+      const box = $(containerId);
+      box.classList.remove("hide");
+      renderPracticeCard(session);
+    }
+
+    function renderPracticeCard(session) {
+      const { containerId, titleLabel, questions, currentIndex, submittedAnswers } = session;
+      const q = questions[currentIndex];
+      const submittedIdx = submittedAnswers[currentIndex];
+      const isSubmitted = submittedIdx !== undefined;
+      const scoreSoFar = submittedAnswers.filter((ans, idx) => ans === questions[idx].answer).length;
+      const attemptedSoFar = submittedAnswers.filter((ans) => ans !== undefined).length;
+
+      const box = $(containerId);
+      box.innerHTML = `
+        <div class="row">
+          <div>
+            <span class="pill">${titleLabel}</span>
+            <span class="pill">${q.section === "MAT" ? q.topic : `${q.subject} • ${q.topic}`}</span>
+            <span class="pill">${q.difficulty}</span>
+          </div>
+          <div>
+            <b>प्रश्न ${currentIndex + 1} / ${questions.length}</b> • गुण: <b>${scoreSoFar}/${attemptedSoFar}</b>
+          </div>
+        </div>
+
+        <div class="progress" style="margin:12px 0">
+          <span style="width:${((currentIndex + 1) / questions.length) * 100}%"></span>
+        </div>
+
+        <h3>प्र. ${currentIndex + 1}: ${q.question}</h3>
+
+        <div id="pracOptionsWrap">
+          ${q.options
+            .map((opt, i) => {
+              let cls = "option";
+              if (isSubmitted) {
+                if (i === q.answer) cls += " correct";
+                else if (i === submittedIdx) cls += " wrong";
+              } else if (session.selectedOption === i) {
+                cls += " selected";
+              }
+              return `<button type="button" class="${cls}" data-opt="${i}" ${isSubmitted ? "disabled" : ""}>${"ABCD"[i]}. ${opt}</button>`;
+            })
+            .join("")}
+        </div>
+
+        <div class="row" style="margin-top:12px">
+          ${
+            !isSubmitted
+              ? `<button type="button" class="btn" id="pracSubmitAnsBtn" ${session.selectedOption === null ? "disabled" : ""}>उत्तर तपासा (Submit Answer)</button>`
+              : `<span></span>`
+          }
+        </div>
+
+        <div id="feedback" class="${isSubmitted ? "" : "hide"}">
+          ${
+            isSubmitted
+              ? `<strong>${submittedIdx === q.answer ? "✅ बरोबर उत्तर!" : "❌ चूक! योग्य उत्तर: " + q.options[q.answer]}</strong><br>${q.explanation}`
+              : ""
+          }
+        </div>
+
+        <div class="row" style="margin-top:16px">
+          <button type="button" class="btn secondary" id="pracPrevBtn" ${currentIndex === 0 ? "disabled" : ""}>⬅ मागील प्रश्न</button>
+          <button type="button" class="btn" id="pracNextBtn">${currentIndex === questions.length - 1 ? "सराव पूर्ण करा" : "पुढील प्रश्न ➡"}</button>
+        </div>
+      `;
+
+      box.querySelectorAll("#pracOptionsWrap button").forEach((btn) => {
+        btn.onclick = () => {
+          if (isSubmitted) return;
+          session.selectedOption = Number(btn.dataset.opt);
+          renderPracticeCard(session);
+        };
+      });
+
+      const submitBtn = $("pracSubmitAnsBtn");
+      if (submitBtn) {
+        submitBtn.onclick = () => {
+          if (session.selectedOption === null) return;
+          session.submittedAnswers[currentIndex] = session.selectedOption;
+          session.selectedOption = null;
+          state.prefs.practiceSolvedCount += 1;
+          savePrefs();
+          renderPracticeCard(session);
+        };
+      }
+
+      $("pracPrevBtn").onclick = () => {
+        if (session.currentIndex > 0) {
+          session.currentIndex--;
+          session.selectedOption = null;
+          renderPracticeCard(session);
+        }
+      };
+
+      $("pracNextBtn").onclick = () => {
+        if (session.currentIndex < questions.length - 1) {
+          session.currentIndex++;
+          session.selectedOption = null;
+          renderPracticeCard(session);
+        } else {
+          const finalCorrect = submittedAnswers.filter((a, i) => a === questions[i].answer).length;
+          const pct = Math.round((finalCorrect / questions.length) * 100);
+          if (containerId === "dailyPracticeArea") {
+            state.prefs.lastDailyDate = new Date().toISOString().slice(0, 10);
+            savePrefs();
+            renderDailySetup();
+          }
+          box.innerHTML = `
+            <h2>🎉 सराव पूर्ण झाला!</h2>
+            <div class="stat">${finalCorrect} / ${questions.length} बरोबर (${pct}%)</div>
+            <p class="muted">तुमची सराव प्रगती या ब्राउझरमध्ये जतन झाली आहे.</p>
+            <button type="button" class="btn" id="restartThisPracticeBtn">पुन्हा सराव करा</button>
+          `;
+          $("restartThisPracticeBtn").onclick = () => {
+            session.currentIndex = 0;
+            session.submittedAnswers = [];
+            session.selectedOption = null;
+            session.questions = shuffleArray(session.questions).map(cloneQuestionWithShuffledOptions);
+            renderPracticeCard(session);
+          };
+        }
+      };
+    }
+
+    $("startMatPracticeBtn").onclick = () => {
+      const topic = $("matTopicSelect").value;
+      const diff = $("matDiffSelect").value;
+      const pool = state.questions.filter(
+        (q) =>
+          q.section === "MAT" &&
+          (topic === "ALL" || q.topic === topic) &&
+          (diff === "ALL" || q.difficulty === diff)
+      );
+      launchPracticeSession("matPracticeArea", pool, "MAT सराव");
+    };
+
+    $("startSatPracticeBtn").onclick = () => {
+      const subj = $("satSubjectSelect").value;
+      const topic = $("satTopicSelect").value;
+      const diff = $("satDiffSelect").value;
+      const pool = state.questions.filter(
+        (q) =>
+          q.section === "SAT" &&
+          (subj === "ALL" || q.subject === subj) &&
+          (topic === "ALL" || q.topic === topic) &&
+          (diff === "ALL" || q.difficulty === diff)
+      );
+      launchPracticeSession("satPracticeArea", pool, "SAT सराव");
+    };
+
+    function renderDailySetup() {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      $("dailyDateLabel").textContent = formatMarathiDate(todayIso);
+      const isDoneToday = state.prefs.lastDailyDate === todayIso;
+      $("dailyStreakPill").textContent = isDoneToday
+        ? "✅ आजचा दैनिक सराव पूर्ण झाला आहे!"
+        : "⏳ आजचा दैनिक सराव बाकी आहे";
+    }
+
+    $("startDailyBtn").onclick = () => {
+      const matPool = shuffleArray(state.questions.filter((q) => q.section === "MAT")).slice(0, 5);
+      const satPool = shuffleArray(state.questions.filter((q) => q.section === "SAT")).slice(0, 5);
+      const combined = [...matPool, ...satPool];
+      launchPracticeSession("dailyPracticeArea", combined, "दैनिक सराव संच");
+    };
+
+    // ==================== 6. MOCK TEST ENGINE (NO FAKE REPETITION) ====================
+    function renderMockSetupStatus() {
+      const matCount = state.questions.filter((q) => q.section === "MAT").length;
+      const satCount = state.questions.filter((q) => q.section === "SAT").length;
+      $("mockStudentNameInput").value = state.prefs.studentName || "";
+
+      const statusBox = $("mockBankStatusBox");
+      if (matCount < 90 || satCount < 90) {
+        statusBox.innerHTML = `
+          <div class="warning small">
+            <b>⚠️ सध्याच्या प्रश्नसंघाची स्थिती (वास्तविक संख्या):</b><br>
+            सध्या या ब्राउझरमध्ये <b>MAT चे ${matCount}</b> आणि <b>SAT चे ${satCount}</b> पडताळलेले प्रश्न उपलब्ध आहेत (पूर्ण अधिकृत Mock Test साठी MAT ९० + SAT ९० = १८० वेगवेगळे प्रश्न आवश्यक असतात).<br>
+            <b>महत्त्वाचे:</b> ही प्रणाली प्रश्नांची पुनरावृत्ती करून खोटा १८० प्रश्नांचा पेपर तयार करत नाही. तुम्ही खालीलपैकी <b>"उपलब्ध पूर्ण संच Mock Test (${matCount + satCount} प्रश्न)"</b> निवडून सर्व उपलब्ध प्रश्नांची चाचणी देऊ शकता किंवा "प्रश्न व्यवस्थापन" मधून आणखी प्रश्न आयात करू शकता.
+          </div>
+        `;
+      } else {
+        statusBox.innerHTML = `
+          <div class="info-box small">
+            ✅ <b>पूर्ण १८० गुणांच्या Mock Test साठी पुरेसे प्रश्न उपलब्ध आहेत:</b> MAT (${matCount} प्रश्न) आणि SAT (${satCount} प्रश्न).
+          </div>
+        `;
+      }
+    }
+
+    $("startMockBtn").onclick = () => {
+      const mode = $("mockModeSelect").value;
+      const matPool = shuffleArray(state.questions.filter((q) => q.section === "MAT"));
+      const satPool = shuffleArray(state.questions.filter((q) => q.section === "SAT"));
+
+      if (mode === "FULL_180" && (matPool.length < 90 || satPool.length < 90)) {
+        toast(`⚠️ पूर्ण १८० प्रश्नांच्या चाचणीसाठी MAT ९० व SAT ९० प्रश्न आवश्यक आहेत (सध्या MAT: ${matPool.length}, SAT: ${satPool.length}). कृपया 'उपलब्ध पूर्ण संच Mock Test' निवडा.`);
+        return;
+      }
+
+      let selectedQuestions = [];
+      let durationMinutes = 180;
+      let examTitle = "";
+
+      if (mode === "FULL_180") {
+        selectedQuestions = [
+          ...matPool.slice(0, 90).map(cloneQuestionWithShuffledOptions),
+          ...satPool.slice(0, 90).map(cloneQuestionWithShuffledOptions)
+        ];
+        durationMinutes = 180;
+        examTitle = "NMMS पूर्ण Mock Test (180 प्रश्न • 180 गुण)";
+      } else if (mode === "AVAILABLE_FULL") {
+        selectedQuestions = [
+          ...matPool.map(cloneQuestionWithShuffledOptions),
+          ...satPool.map(cloneQuestionWithShuffledOptions)
+        ];
+        durationMinutes = Math.max(15, selectedQuestions.length);
+        examTitle = `NMMS सराव Mock Test (${selectedQuestions.length} प्रश्न • ${selectedQuestions.length} गुण)`;
+      } else if (mode === "AVAILABLE_MAT") {
+        selectedQuestions = matPool.map(cloneQuestionWithShuffledOptions);
+        durationMinutes = Math.max(10, selectedQuestions.length);
+        examTitle = `NMMS MAT सराव चाचणी (${selectedQuestions.length} गुण)`;
+      } else {
+        selectedQuestions = satPool.map(cloneQuestionWithShuffledOptions);
+        durationMinutes = Math.max(10, selectedQuestions.length);
+        examTitle = `NMMS SAT सराव चाचणी (${selectedQuestions.length} गुण)`;
+      }
+
+      if (selectedQuestions.length === 0) {
+        toast("⚠️ चाचणीसाठी प्रश्न उपलब्ध नाहीत.");
+        return;
+      }
+
+      const enteredName = $("mockStudentNameInput").value.trim();
+      if (enteredName) {
+        state.prefs.studentName = enteredName;
+        savePrefs();
+      }
+
+      state.exam = {
+        active: true,
+        questions: selectedQuestions,
+        answers: new Array(selectedQuestions.length).fill(undefined),
+        markedReview: new Array(selectedQuestions.length).fill(false),
+        currentIndex: 0,
+        timerId: null,
+        totalSeconds: durationMinutes * 60,
+        secondsLeft: durationMinutes * 60,
+        title: examTitle,
+        studentName: enteredName || state.prefs.studentName || "विद्यार्थी"
+      };
+
+      $("mockSetup").classList.add("hide");
+      $("mockResultArea").classList.add("hide");
+      $("mockWorkspace").classList.remove("hide");
+      $("examTitleDisplay").textContent = examTitle;
+      $("paletteSectionFilter").value = "ALL";
+
+      buildQuestionPalette();
+      renderMockQuestion();
+      startExamTimer();
+    };
+
+    function startExamTimer() {
+      clearInterval(state.exam.timerId);
+      function tick() {
+        const s = state.exam.secondsLeft;
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        const badge = $("examTimer");
+        badge.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        badge.classList.toggle("low-time", s <= 180);
+
+        if (s <= 0) {
+          clearInterval(state.exam.timerId);
+          toast("⏰ वेळ संपली! चाचणी आपोआप सबमिट होत आहे.");
+          submitMockExam();
+          return;
+        }
+        state.exam.secondsLeft--;
+      }
+      tick();
+      state.exam.timerId = setInterval(tick, 1000);
+    }
+
+    function buildQuestionPalette() {
+      const { questions, answers, markedReview, currentIndex } = state.exam;
+      const filterSec = $("paletteSectionFilter").value;
+      let ansCount = 0;
+      let revCount = 0;
+
+      questions.forEach((_, i) => {
+        if (answers[i] !== undefined) ansCount++;
+        if (markedReview[i]) revCount++;
+      });
+
+      $("questionPalette").innerHTML = questions
+        .map((q, i) => {
+          if (filterSec !== "ALL" && q.section !== filterSec) return "";
+          const hasAns = answers[i] !== undefined;
+          const isRev = markedReview[i];
+          let cls = "pal-btn";
+          if (i === currentIndex) cls += " current";
+          if (isRev) cls += " rev";
+          else if (hasAns) cls += " ans";
+          return `<button type="button" class="${cls}" data-qidx="${i}">${i + 1}</button>`;
+        })
+        .join("");
+
+      $("countAns").textContent = ansCount;
+      $("countRev").textContent = revCount;
+      $("countUnans").textContent = questions.length - ansCount;
+
+      $("questionPalette").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          state.exam.currentIndex = Number(btn.dataset.qidx);
+          renderMockQuestion();
+          buildQuestionPalette();
+        };
+      });
+    }
+    $("paletteSectionFilter").onchange = buildQuestionPalette;
+
+    function renderMockQuestion() {
+      const { questions, currentIndex, answers, markedReview } = state.exam;
+      const q = questions[currentIndex];
+      const selected = answers[currentIndex];
+
+      $("examMetaDisplay").textContent = `प्रश्न ${currentIndex + 1} / ${questions.length} • विभाग: ${q.section}`;
+
+      $("mockQuestionCard").innerHTML = `
+        <div class="row">
+          <span class="pill">${q.section} • ${q.section === "MAT" ? q.topic : q.subject}</span>
+          <span class="pill">${q.topic} • ${q.difficulty}</span>
+        </div>
+        <h3 style="margin-top:14px">प्र. ${currentIndex + 1}: ${q.question}</h3>
+        <div id="mockOpts">
+          ${q.options
+            .map(
+              (opt, i) => `
+            <button type="button" class="option ${selected === i ? "selected" : ""}" data-opt="${i}">
+              ${"ABCD"[i]}. ${opt}
+            </button>`
+            )
+            .join("")}
+        </div>
+        <div class="row" style="margin-top:16px">
+          <div class="row">
+            <button type="button" class="btn secondary" id="clearOptBtn">उत्तर पुसा</button>
+            <button type="button" class="btn secondary" id="markRevBtn">
+              ${markedReview[currentIndex] ? "🟣 रिव्ह्यू काढून टाका" : "🟣 रिव्ह्यूसाठी चिन्हांकित करा"}
+            </button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn secondary" id="mockPrevBtn" ${currentIndex === 0 ? "disabled" : ""}>⬅ मागील</button>
+            <button type="button" class="btn" id="mockNextBtn" ${currentIndex === questions.length - 1 ? "disabled" : ""}>पुढील ➡</button>
+          </div>
+        </div>
+      `;
+
+      $("mockOpts").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          state.exam.answers[currentIndex] = Number(btn.dataset.opt);
+          renderMockQuestion();
+          buildQuestionPalette();
+        };
+      });
+
+      $("clearOptBtn").onclick = () => {
+        state.exam.answers[currentIndex] = undefined;
+        renderMockQuestion();
+        buildQuestionPalette();
+      };
+
+      $("markRevBtn").onclick = () => {
+        state.exam.markedReview[currentIndex] = !state.exam.markedReview[currentIndex];
+        renderMockQuestion();
+        buildQuestionPalette();
+      };
+
+      $("mockPrevBtn").onclick = () => {
+        if (state.exam.currentIndex > 0) {
+          state.exam.currentIndex--;
+          renderMockQuestion();
+          buildQuestionPalette();
+        }
+      };
+
+      $("mockNextBtn").onclick = () => {
+        if (state.exam.currentIndex < questions.length - 1) {
+          state.exam.currentIndex++;
+          renderMockQuestion();
+          buildQuestionPalette();
+        }
+      };
+    }
+
+    $("openSubmitModalBtn").onclick = () => {
+      const answered = state.exam.answers.filter((a) => a !== undefined).length;
+      const total = state.exam.questions.length;
+      $("submitSummaryText").textContent = `एकूण प्रश्न: ${total} | उत्तर दिलेले: ${answered} | अनुत्तरित: ${total - answered}. चाचणी अंतिम सबमिट करायची का?`;
+      $("submitModal").classList.remove("hide");
+    };
+    $("cancelSubmitBtn").onclick = () => $("submitModal").classList.add("hide");
+    $("confirmSubmitBtn").onclick = () => {
+      $("submitModal").classList.add("hide");
+      submitMockExam();
+    };
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m} मिनिटे ${s} सेकंद`;
+    }
+
+    function submitMockExam() {
+      clearInterval(state.exam.timerId);
+      state.exam.active = false;
+
+      const { questions, answers, totalSeconds, secondsLeft, title, studentName } = state.exam;
+      const timeTakenSec = Math.max(1, totalSeconds - Math.max(0, secondsLeft));
+
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+      let matScore = 0, matTotal = 0;
+      let satScore = 0, satTotal = 0;
+
+      const subjectStats = {
+        MAT: { correct: 0, total: 0 },
+        "गणित": { correct: 0, total: 0 },
+        "विज्ञान": { correct: 0, total: 0 },
+        "इतिहास": { correct: 0, total: 0 },
+        "भूगोल": { correct: 0, total: 0 },
+        "नागरिकशास्त्र": { correct: 0, total: 0 }
+      };
+
+      const topicStats = {};
+
+      questions.forEach((q, i) => {
+        const u = answers[i];
+        const isCorrect = u === q.answer;
+        if (u === undefined) unattempted++;
+        else if (isCorrect) correct++;
+        else wrong++;
+
+        const topicKey = `${q.section}: ${q.topic}`;
+        if (!topicStats[topicKey]) topicStats[topicKey] = { correct: 0, total: 0 };
+        topicStats[topicKey].total++;
+        if (isCorrect) topicStats[topicKey].correct++;
+
+        if (q.section === "MAT") {
+          matTotal++;
+          subjectStats.MAT.total++;
+          if (isCorrect) {
+            matScore++;
+            subjectStats.MAT.correct++;
+          }
+        } else {
+          satTotal++;
+          if (subjectStats[q.subject]) {
+            subjectStats[q.subject].total++;
+            if (isCorrect) subjectStats[q.subject].correct++;
+          }
+          if (isCorrect) satScore++;
+        }
+      });
+
+      const weakTopics = Object.entries(topicStats)
+        .filter(([, st]) => st.total > 0 && (st.correct / st.total) < 0.6)
+        .map(([name]) => name);
+
+      const totalMarks = questions.length;
+      const percentage = Math.round((correct / totalMarks) * 100);
+
+      const record = {
+        id: "ATT-" + Date.now(),
+        certificateId: "NMMS-" + Date.now().toString().slice(-7),
+        studentName,
+        testName: title,
+        dateStr: new Date().toLocaleDateString("mr-IN"),
+        createdAtMs: Date.now(),
+        totalMarks,
+        score: correct,
+        wrong,
+        unattempted,
+        percentage,
+        matScore,
+        matTotal,
+        satScore,
+        satTotal,
+        timeTakenStr: formatDuration(timeTakenSec),
+        subjectStats,
+        weakTopics
+      };
+
+      state.attempts.unshift(record);
+      safeWriteJSON(STORAGE_KEYS.ATTEMPTS, state.attempts);
+      refreshAllCounts();
+      toast("✅ तुमचा निकाल LocalStorage मध्ये जतन झाला!");
+
+      renderMockResult(record, questions, answers);
+    }
+
+    function buildAdviceHtml(rec) {
+      const tips = [];
+      if (rec.weakTopics && rec.weakTopics.length > 0) {
+        tips.push(`⚠️ <b>लक्ष देण्यासारखे घटक (Weak Topics):</b> ${rec.weakTopics.join(", ")}. या घटकांचा सराव विभागातून स्वतंत्र सराव करा.`);
+      } else {
+        tips.push("🌟 सर्व घटकांमध्ये तुमची कामगिरी ६०% पेक्षा अधिक आहे!");
+      }
+
+      if (rec.unattempted > 0) {
+        tips.push(`⏱️ तुम्ही <b>${rec.unattempted}</b> प्रश्न अनुत्तरित ठेवले आहेत. परीक्षेत नकारात्मक गुण नसल्याने सर्व प्रश्न सोडवण्याचा प्रयत्न करा.`);
+      }
+      if (rec.percentage >= 80) {
+        tips.push("🏆 उत्कृष्ट अचूकता! आता 'कठीण' पातळीचे प्रश्न सोडवून वेग वाढवा.");
+      } else if (rec.percentage >= 50) {
+        tips.push("📈 चांगली प्रगती आहे. चुकलेल्या प्रश्नांचे मराठी स्पष्टीकरण वाचून संकल्पना पक्क्या करा.");
+      } else {
+        tips.push("📚 प्रथम इयत्ता ७ वी व ८ वीच्या पाठ्यपुस्तकांची उजळणी करा आणि नंतर विषयनिहाय सराव करा.");
+      }
+
+      return `<ul>${tips.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+    }
+
+    function renderMockResult(rec, questions, answers) {
+      $("mockWorkspace").classList.add("hide");
+      const area = $("mockResultArea");
+      area.classList.remove("hide");
+
+      area.innerHTML = `
+        <div class="panel">
+          <div class="row">
+            <div>
+              <h2>🎯 सविस्तर निकाल विश्लेषण (Result Analysis)</h2>
+              <p class="muted small">${rec.testName} • दिनांक: ${rec.dateStr} • लागलेला वेळ: <b>${rec.timeTakenStr}</b></p>
+            </div>
+            <div class="row">
+              <button type="button" class="btn" id="openResultCertBtn">🏅 प्रमाणपत्र पहा</button>
+              <button type="button" class="btn secondary" id="newMockBtn">नवीन चाचणी द्या</button>
+            </div>
+          </div>
+
+          <div class="grid" style="margin-top:14px">
+            <div class="tile"><div class="stat">${rec.score} / ${rec.totalMarks}</div><b>एकूण गुण</b></div>
+            <div class="tile"><div class="stat">${rec.matScore} / ${rec.matTotal}</div><b>MAT गुण</b></div>
+            <div class="tile"><div class="stat">${rec.satScore} / ${rec.satTotal}</div><b>SAT गुण</b></div>
+            <div class="tile"><div class="stat">${rec.percentage}%</div><b>अचूकता (Accuracy)</b></div>
+            <div class="tile"><div class="stat" style="color:#18834b">${rec.score}</div><b>बरोबर उत्तरे</b></div>
+            <div class="tile"><div class="stat" style="color:#b42318">${rec.wrong}</div><b>चुकीची उत्तरे</b></div>
+            <div class="tile"><div class="stat" style="color:#5b6d63">${rec.unattempted}</div><b>अनुत्तरित प्रश्न</b></div>
+          </div>
+
+          <h3 style="margin-top:18px">विषयनिहाय कामगिरी</h3>
+          <div class="grid">
+            ${Object.entries(rec.subjectStats)
+              .filter(([, st]) => st.total > 0)
+              .map(([sub, st]) => {
+                const pct = Math.round((st.correct / st.total) * 100);
+                return `<div class="tile"><b>${sub}</b><div class="stat">${st.correct} / ${st.total}</div><span class="small muted">अचूकता: ${pct}%</span></div>`;
+              })
+              .join("")}
+          </div>
+
+          <div class="panel insight-panel" style="margin-top:16px">
+            <h3>💡 कमकुवत घटक व सुधारणा सल्ला</h3>
+            ${buildAdviceHtml(rec)}
+          </div>
+
+          <h3 style="margin-top:20px">सर्व प्रश्नांची उत्तरे व स्पष्टीकरण</h3>
+          <div>
+            ${questions
+              .map((q, i) => {
+                const u = answers[i];
+                const status = u === undefined ? "अनुत्तरित" : u === q.answer ? "✅ बरोबर" : "❌ चूक";
+                return `
+                <div class="tile" style="margin:10px 0">
+                  <div class="row">
+                    <b>प्र. ${i + 1} (${q.section} • ${q.topic})</b>
+                    <span class="pill">${status}</span>
+                  </div>
+                  <p>${q.question}</p>
+                  <p class="small">
+                    तुमचे उत्तर: <b>${u === undefined ? "दिले नाही" : q.options[u]}</b><br>
+                    योग्य उत्तर: <b style="color:#18834b">${q.options[q.answer]}</b><br>
+                    <span class="muted">स्पष्टीकरण: ${q.explanation}</span>
+                  </p>
+                </div>`;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+
+      $("openResultCertBtn").onclick = () => {
+        navigateTo("certificates");
+        selectCertificateById(rec.id);
+      };
+
+      $("newMockBtn").onclick = () => {
+        area.classList.add("hide");
+        $("mockSetup").classList.remove("hide");
+        renderMockSetupStatus();
+      };
+    }
+
+    // ==================== 7. PROGRESS REPORT & CHARTS ====================
+    function renderDashboard() {
+      const attempts = state.attempts;
+      $("repTotalTests").textContent = attempts.length;
+      $("repPracticeSolved").textContent = state.prefs.practiceSolvedCount;
+
+      if (attempts.length === 0) {
+        $("repAvgMarks").textContent = "0%";
+        $("repBestMarks").textContent = "0%";
+        $("repMatTrend").textContent = "-";
+        $("repSatTrend").textContent = "-";
+        $("historyTableBody").innerHTML = `<tr><td colspan="8" class="muted">अद्याप कोणतीही चाचणी पूर्ण केलेली नाही.</td></tr>`;
+        return;
+      }
+
+      const avgPct = Math.round(attempts.reduce((s, a) => s + a.percentage, 0) / attempts.length);
+      const bestPct = Math.max(...attempts.map((a) => a.percentage));
+      $("repAvgMarks").textContent = avgPct + "%";
+      $("repBestMarks").textContent = bestPct + "%";
+
+      const matRuns = attempts.filter((a) => a.matTotal > 0).reverse();
+      if (matRuns.length >= 2) {
+        const firstPct = Math.round((matRuns[0].matScore / matRuns[0].matTotal) * 100);
+        const lastPct = Math.round((matRuns[matRuns.length - 1].matScore / matRuns[matRuns.length - 1].matTotal) * 100);
+        const diff = lastPct - firstPct;
+        $("repMatTrend").textContent = `${diff >= 0 ? "+" : ""}${diff}%`;
+      } else if (matRuns.length === 1) {
+        $("repMatTrend").textContent = Math.round((matRuns[0].matScore / matRuns[0].matTotal) * 100) + "%";
+      }
+
+      const satRuns = attempts.filter((a) => a.satTotal > 0).reverse();
+      if (satRuns.length >= 2) {
+        const firstPct = Math.round((satRuns[0].satScore / satRuns[0].satTotal) * 100);
+        const lastPct = Math.round((satRuns[satRuns.length - 1].satScore / satRuns[satRuns.length - 1].satTotal) * 100);
+        const diff = lastPct - firstPct;
+        $("repSatTrend").textContent = `${diff >= 0 ? "+" : ""}${diff}%`;
+      } else if (satRuns.length === 1) {
+        $("repSatTrend").textContent = Math.round((satRuns[0].satScore / satRuns[0].satTotal) * 100) + "%";
+      }
+
+      $("personalTipsContent").innerHTML = buildAdviceHtml(attempts[0]);
+
+      $("historyTableBody").innerHTML = attempts
+        .map(
+          (a) => `
+        <tr>
+          <td>${a.dateStr}</td>
+          <td>${a.testName}</td>
+          <td>${a.matScore}/${a.matTotal}</td>
+          <td>${a.satScore}/${a.satTotal}</td>
+          <td><b>${a.score}/${a.totalMarks}</b></td>
+          <td><span class="pill">${a.percentage}%</span></td>
+          <td>${a.timeTakenStr || "-"}</td>
+          <td><button type="button" class="btn small-btn secondary" data-cert-att="${a.id}">🏅 पहा</button></td>
+        </tr>`
+        )
+        .join("");
+
+      $("historyTableBody").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          navigateTo("certificates");
+          selectCertificateById(btn.dataset.certAtt);
+        };
+      });
+
+      renderProgressCharts(attempts);
+    }
+
+    function renderProgressCharts(attempts) {
+      if (typeof Chart === "undefined") return;
+
+      const agg = {
+        MAT: [0, 0],
+        "गणित": [0, 0],
+        "विज्ञान": [0, 0],
+        "इतिहास": [0, 0],
+        "भूगोल": [0, 0],
+        "नागरिकशास्त्र": [0, 0]
+      };
+
+      attempts.forEach((a) => {
+        Object.keys(agg).forEach((k) => {
+          if (a.subjectStats?.[k]) {
+            agg[k][0] += a.subjectStats[k].correct;
+            agg[k][1] += a.subjectStats[k].total;
+          }
+        });
+      });
+
+      const labels = Object.keys(agg);
+      const values = labels.map((k) => (agg[k][1] ? Math.round((agg[k][0] / agg[k][1]) * 100) : 0));
+
+      if (state.charts.subjectBar) state.charts.subjectBar.destroy();
+      state.charts.subjectBar = new Chart($("subjectBarChart"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{ label: "सरासरी अचूकता (%)", data: values, backgroundColor: "#24724f", borderRadius: 8 }]
+        },
+        options: { scales: { y: { beginAtZero: true, max: 100 } } }
+      });
+
+      const chrono = [...attempts].reverse();
+      if (state.charts.progressLine) state.charts.progressLine.destroy();
+      state.charts.progressLine = new Chart($("progressLineChart"), {
+        type: "line",
+        data: {
+          labels: chrono.map((a, idx) => `चाचणी ${idx + 1}`),
+          datasets: [
+            {
+              label: "एकूण गुण (%)",
+              data: chrono.map((a) => a.percentage),
+              borderColor: "#174b38",
+              backgroundColor: "#24724f33",
+              fill: true,
+              tension: 0.3
+            }
+          ]
+        },
+        options: { scales: { y: { beginAtZero: true, max: 100 } } }
+      });
+    }
+
+    $("resetProgressBtn").onclick = () => {
+      if (!confirm("तुम्हाला खरोखर सर्व सराव प्रगती, मागील निकाल आणि इतिहास कायमचा पुसायचा आहे का?")) return;
+      state.attempts = [];
+      state.prefs.practiceSolvedCount = 0;
+      state.prefs.lastDailyDate = "";
+      safeWriteJSON(STORAGE_KEYS.ATTEMPTS, []);
+      savePrefs();
+      refreshAllCounts();
+      renderDashboard();
+      toast("🗑️ सर्व सराव प्रगती रीसेट केली आहे.");
+    };
+
+    $("downloadReportPdfBtn").onclick = () => {
+      if (typeof html2pdf === "undefined") return window.print();
+      html2pdf()
+        .set({
+          margin: 10,
+          filename: "NMMS_Marathi_Pragati_Ahawal.pdf",
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+        })
+        .from($("pdfReportContainer"))
+        .save();
+    };
+
+    // ==================== 8. ACHIEVEMENT CERTIFICATE ====================
+    function renderCertificatesPage() {
+      const attempts = state.attempts;
+      if (attempts.length === 0) {
+        $("certificateEmptyNotice").classList.remove("hide");
+        $("certificatePreviewWrap").classList.add("hide");
+        $("certAttemptSelect").innerHTML = `<option value="">चाचणी उपलब्ध नाही</option>`;
+        return;
+      }
+
+      $("certificateEmptyNotice").classList.add("hide");
+      $("certificatePreviewWrap").classList.remove("hide");
+
+      $("certAttemptSelect").innerHTML = attempts
+        .map((a) => `<option value="${a.id}">${a.dateStr} — ${a.testName} (${a.score}/${a.totalMarks})</option>`)
+        .join("");
+
+      $("certCustomNameInput").value = state.prefs.studentName || attempts[0].studentName || "";
+      updateCertificatePreview(attempts[0]);
+    }
+
+    function selectCertificateById(attId) {
+      renderCertificatesPage();
+      const found = state.attempts.find((a) => a.id === attId);
+      if (found) {
+        $("certAttemptSelect").value = found.id;
+        updateCertificatePreview(found);
+      }
+    }
+
+    function updateCertificatePreview(rec) {
+      if (!rec) return;
+      const nameVal = $("certCustomNameInput").value.trim() || rec.studentName || "विद्यार्थी";
+      $("certStudentName").textContent = nameVal;
+      $("certTestName").textContent = rec.testName;
+      $("certTotalMarks").textContent = `${rec.score} / ${rec.totalMarks}`;
+      $("certMatMarks").textContent = `${rec.matScore} / ${rec.matTotal}`;
+      $("certSatMarks").textContent = `${rec.satScore} / ${rec.satTotal}`;
+      $("certPercent").textContent = `${rec.percentage}%`;
+      $("certDate").textContent = rec.dateStr;
+      $("certId").textContent = rec.certificateId;
+    }
+
+    $("certAttemptSelect").onchange = () => {
+      const rec = state.attempts.find((a) => a.id === $("certAttemptSelect").value);
+      updateCertificatePreview(rec);
+    };
+
+    $("certCustomNameInput").oninput = () => {
+      const val = $("certCustomNameInput").value;
+      state.prefs.studentName = val.trim();
+      savePrefs();
+      const rec = state.attempts.find((a) => a.id === $("certAttemptSelect").value) || state.attempts[0];
+      updateCertificatePreview(rec);
+    };
+
+    $("downloadCertPdfBtn").onclick = () => {
+      if (typeof html2pdf === "undefined") return window.print();
+      html2pdf()
+        .set({
+          margin: 8,
+          filename: `${$("certId").textContent}_Practice_Certificate.pdf`,
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: "mm", format: "a4", orientation: "landscape" }
+        })
+        .from($("certificateCanvas"))
+        .save();
+    };
+
+    // ==================== 9. LOCAL QUESTION MANAGEMENT (JSON/CSV IMPORT & BACKUP) ====================
+    function syncAddQuestionSubjectOptions() {
+      const sec = $("qSection").value;
+      if (sec === "MAT") {
+        $("qSubject").innerHTML = `<option value="MAT">MAT (बौद्धिक क्षमता)</option>`;
+      } else {
+        $("qSubject").innerHTML = SAT_SUBJECTS.map((s) => `<option value="${s}">${s}</option>`).join("");
+      }
+    }
+    $("qSection").onchange = syncAddQuestionSubjectOptions;
+
+    function renderManagePage() {
+      syncAddQuestionSubjectOptions();
+      const matCnt = state.questions.filter((q) => q.section === "MAT").length;
+      const satCnt = state.questions.filter((q) => q.section === "SAT").length;
+      $("manageTotalPill").textContent = `एकूण प्रश्न: ${state.questions.length}`;
+      $("manageBreakdownText").textContent = `MAT: ${matCnt} | SAT: ${satCnt}`;
+
+      const term = $("manageSearchInput").value.trim().toLowerCase();
+      const filtered = state.questions.filter(
+        (q) =>
+          !term ||
+          q.question.toLowerCase().includes(term) ||
+          q.subject.toLowerCase().includes(term) ||
+          q.topic.toLowerCase().includes(term)
+      );
+
+      $("manageQuestionList").innerHTML = filtered
+        .slice(0, 60)
+        .map(
+          (q) => `
+        <div class="tile" style="margin:8px 0">
+          <div class="row">
+            <span class="pill">${q.section} • ${q.subject} • ${q.topic} (${q.difficulty})</span>
+            <button type="button" class="btn small-btn danger-btn" data-del-qid="${q.id}">हटवा</button>
+          </div>
+          <p style="margin:6px 0"><b>${q.question}</b></p>
+          <div class="muted small">योग्य उत्तर: ${q.options[q.answer]} • स्पष्टीकरण: ${q.explanation}</div>
+        </div>`
+        )
+        .join("");
+
+      $("manageQuestionList").querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          const qid = btn.dataset.delQid;
+          if (!confirm("हा प्रश्न स्थानिक प्रश्नसंचातून हटवायचा का?")) return;
+          state.questions = state.questions.filter((q) => q.id !== qid);
+          safeWriteJSON(STORAGE_KEYS.QUESTIONS, state.questions);
+          refreshAllCounts();
+          renderManagePage();
+          toast("🗑️ प्रश्न हटवला.");
+        };
+      });
+    }
+    $("manageSearchInput").oninput = renderManagePage;
+
+    $("addQuestionForm").onsubmit = (e) => {
+      e.preventDefault();
+      const candidate = {
+        id: `${$("qSection").value}-LOC-${Date.now()}`,
+        section: $("qSection").value,
+        subject: $("qSubject").value,
+        topic: $("qTopic").value.trim(),
+        difficulty: $("qDifficulty").value,
+        question: $("qText").value.trim(),
+        options: [
+          $("qOpt0").value.trim(),
+          $("qOpt1").value.trim(),
+          $("qOpt2").value.trim(),
+          $("qOpt3").value.trim()
+        ],
+        answer: Number($("qAnswer").value),
+        explanation: $("qExplanation").value.trim()
+      };
+
+      const merged = deduplicateQuestions([candidate, ...state.questions]);
+      if (merged.length === state.questions.length) {
+        toast("⚠️ हा प्रश्न आधीपासून अस्तित्वात आहे किंवा माहिती अपूर्ण आहे.");
+        return;
+      }
+
+      state.questions = merged;
+      safeWriteJSON(STORAGE_KEYS.QUESTIONS, state.questions);
+      e.target.reset();
+      syncAddQuestionSubjectOptions();
+      refreshAllCounts();
+      renderManagePage();
+      toast("✅ नवीन प्रश्न स्थानिक प्रश्नसंचात जोडला!");
+    };
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    $("importBulkBtn").onclick = async () => {
+      const file = $("bulkFileInput").files[0];
+      if (!file) return toast("⚠️ कृपया JSON किंवा CSV फाईल निवडा.");
+
+      try {
+        const text = await file.text();
+        let incoming = [];
+
+        if (file.name.toLowerCase().endsWith(".json")) {
+          const parsed = JSON.parse(text);
+          incoming = Array.isArray(parsed) ? parsed : parsed.questions || [];
+        } else if (file.name.toLowerCase().endsWith(".csv")) {
+          const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+          if (lines.length < 2) throw new Error("CSV फाईल रिकामी आहे.");
+          incoming = lines.slice(1).map((line) => {
+            const c = parseCsvLine(line);
+            return {
+              section: (c[0] || "").toUpperCase(),
+              subject: c[1] || "",
+              topic: c[2] || "",
+              difficulty: c[3] || "मध्यम",
+              question: c[4] || "",
+              options: [c[5] || "", c[6] || "", c[7] || "", c[8] || ""],
+              answer: Number(c[9]),
+              explanation: c[10] || ""
+            };
+          });
+        } else {
+          throw new Error("फक्त .json किंवा .csv फाईल समर्थित आहे.");
+        }
+
+        const beforeCount = state.questions.length;
+        state.questions = deduplicateQuestions([...state.questions, ...incoming]);
+        const addedCount = state.questions.length - beforeCount;
+
+        if (addedCount <= 0) {
+          toast("⚠️ फाईलमध्ये कोणतेही नवीन वैध प्रश्न आढळले नाहीत.");
+          return;
+        }
+
+        safeWriteJSON(STORAGE_KEYS.QUESTIONS, state.questions);
+        refreshAllCounts();
+        renderManagePage();
+        toast(`✅ ${addedCount} नवीन प्रश्न यशस्वीरित्या आयात केले!`);
+      } catch (err) {
+        toast("❌ फाईल आयात त्रुटी: " + err.message);
+      }
+    };
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    $("exportJsonBtn").onclick = () => {
+      triggerDownload("nmms_marathi_questions.json", JSON.stringify(state.questions, null, 2), "application/json");
+    };
+
+    $("exportCsvBtn").onclick = () => {
+      const header = "section,subject,topic,difficulty,question,optionA,optionB,optionC,optionD,answer,explanation";
+      const rows = state.questions.map((q) =>
+        [
+          q.section,
+          q.subject,
+          q.topic,
+          q.difficulty,
+          `"${q.question.replace(/"/g, '""')}"`,
+          `"${q.options[0].replace(/"/g, '""')}"`,
+          `"${q.options[1].replace(/"/g, '""')}"`,
+          `"${q.options[2].replace(/"/g, '""')}"`,
+          `"${q.options[3].replace(/"/g, '""')}"`,
+          q.answer,
+          `"${q.explanation.replace(/"/g, '""')}"`
+        ].join(",")
+      );
+      triggerDownload("nmms_marathi_questions.csv", [header, ...rows].join("\n"), "text/csv;charset=utf-8");
+    };
+
+    $("backupFullBtn").onclick = () => {
+      const backupPayload = {
+        exportedAt: new Date().toISOString(),
+        questions: state.questions,
+        attempts: state.attempts,
+        prefs: state.prefs
+      };
+      triggerDownload("nmms_marathi_full_backup.json", JSON.stringify(backupPayload, null, 2), "application/json");
+    };
+
+    $("restoreDefaultBankBtn").onclick = () => {
+      if (!confirm("मूळ प्रश्नसंच पुनर्स्थापित करायचा का? तुम्ही स्वतः जोडलेले प्रश्न निघून जातील.")) return;
+      state.questions = deduplicateQuestions(DEFAULT_QUESTIONS);
+      safeWriteJSON(STORAGE_KEYS.QUESTIONS, state.questions);
+      refreshAllCounts();
+      renderManagePage();
+      toast("✅ मूळ प्रश्नसंच पुनर्स्थापित केला.");
+    };
+
+    // ==================== 10. BOOTSTRAP ====================
+    initStorageState();
+    startCountdown();
+    refreshAllCounts();
+    populateMatControls();
+    populateSatControls();
+    renderDailySetup();
+  </script>
+</body>
+</html>
